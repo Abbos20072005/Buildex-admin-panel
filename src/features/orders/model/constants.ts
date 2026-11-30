@@ -10,7 +10,7 @@ export const ORDER_STATUSES: OrderStatus[] = [
   "cancelled",
 ];
 export const PAY_STATUSES: PayStatus[] = ["pending", "hold", "paid", "cancelled"];
-export const PAY_TYPES: PayType[] = ["click", "payme", "uzum", "receiptCash", "receiptCard"];
+export const PAY_TYPES: PayType[] = ["receiptCash", "receiptCard"];
 
 /**
  * The normal life cycle of an order; "cancelled" is a side exit. A delivery goes through

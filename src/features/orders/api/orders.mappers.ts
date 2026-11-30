@@ -52,35 +52,27 @@ const PAY_STATUS_FROM_API: Record<number, PayStatus> = {
 };
 const PAY_STATUS_TO_API: Record<PayStatus, number> = { pending: 0, hold: 1, paid: 2, cancelled: 3 };
 
-function payTypeFromApi(
-  type: number | null | undefined,
-  method: string | null | undefined,
-): PayType | null {
-  switch (type) {
-    case 1:
-      return "click";
-    case 2:
-      return "payme";
-    case 3:
-      return "uzum";
-    case 4:
-      return method === "card" ? "receiptCard" : method === "cash" ? "receiptCash" : "receipt";
-    default:
-      return null;
-  }
+/**
+ * The way of payment is `payment_kind` of the backend, the same as in the order detail (BLD-577).
+ * `payment_type` is the old code the client sent (the site sends 1 for a card, the app 0): it is
+ * never a label. `payment_method` (cash / card) matters for `on_delivery` only. An answer without
+ * `payment_kind` falls back to the hold: a hold is an Atmos payment.
+ */
+function payTypeFromApi(dto: OrderListDto): PayType {
+  const kind = dto.payment_kind ?? (dto.hold_id != null ? "atmos" : "on_delivery");
+  if (kind === "atmos") return "atmos";
+  return dto.payment_method === "card"
+    ? "receiptCard"
+    : dto.payment_method === "cash"
+      ? "receiptCash"
+      : "receipt";
 }
 
 function payTypeToQuery(type: PayType): Query {
   switch (type) {
-    // not offered in the filter: the API has no value for it (the old types stay for old orders)
+    // not offered in the filter: the API has no filter for it
     case "atmos":
       return {};
-    case "click":
-      return { payment_type: 1 };
-    case "payme":
-      return { payment_type: 2 };
-    case "uzum":
-      return { payment_type: 3 };
     case "receiptCash":
       return { payment_type: 4, payment_method: "cash" };
     case "receiptCard":
@@ -108,12 +100,7 @@ export function mapOrder(dto: OrderListDto): Order {
     receiver: { name: dto.receiver_name ?? null, phone: dto.receiver_phone ?? null },
     status: STATUS_FROM_API[dto.status] ?? "new",
     payStatus: PAY_STATUS_FROM_API[dto.payment_status ?? 0] ?? "pending",
-    // an Atmos payment is "Onlayn · karta (Atmos)": the list answer has `payment_kind` (its
-    // `payment_type` is 1 for these orders, which is "Click" in the old way, BLD-551); the rest is the old way
-    payType:
-      dto.payment_kind === "atmos" || dto.hold_id != null || dto.payment_method === "atmos"
-        ? "atmos"
-        : payTypeFromApi(dto.payment_type, dto.payment_method),
+    payType: payTypeFromApi(dto),
     fulfillment,
     channel: dto.channel ? (dto.channel === "site" ? "site" : "app") : null,
     itemsCount: dto.items_count ?? 0,

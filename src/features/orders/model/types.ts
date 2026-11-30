@@ -12,15 +12,8 @@ export type OrderStatus =
 /** PaymentStatusEnum: 0 Pending · 1 Hold · 2 Paid · 3 Cancelled */
 export type PayStatus = "pending" | "hold" | "paid" | "cancelled";
 
-/** PaymentTypeEnum 1 Click · 2 Payme · 3 Uzum · 4 on receipt (split by payment_method) */
-export type PayType =
-  | "atmos"
-  | "click"
-  | "payme"
-  | "uzum"
-  | "receiptCash"
-  | "receiptCard"
-  | "receipt";
+/** `payment_kind`: atmos = card online; on_delivery = on receipt (split by payment_method) */
+export type PayType = "atmos" | "receiptCash" | "receiptCard" | "receipt";
 
 export type Fulfillment = "delivery" | "pickup";
 

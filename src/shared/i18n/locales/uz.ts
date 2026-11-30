@@ -2199,9 +2199,6 @@ export const uz = {
   },
   payType: {
     atmos: "Onlayn · karta (Atmos)",
-    click: "Click",
-    payme: "Payme",
-    uzum: "Uzum Bank",
     receiptCash: "Qabulda · naqd",
     receiptCard: "Qabulda · karta",
     receipt: "Qabul qilganda",

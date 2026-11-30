@@ -2191,9 +2191,6 @@ export const ru: Translation = {
   },
   payType: {
     atmos: "Онлайн · карта (Atmos)",
-    click: "Click",
-    payme: "Payme",
-    uzum: "Uzum Bank",
     receiptCash: "При получении · наличные",
     receiptCard: "При получении · карта",
     receipt: "При получении",
