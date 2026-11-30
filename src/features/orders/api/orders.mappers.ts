@@ -108,9 +108,10 @@ export function mapOrder(dto: OrderListDto): Order {
     receiver: { name: dto.receiver_name ?? null, phone: dto.receiver_phone ?? null },
     status: STATUS_FROM_API[dto.status] ?? "new",
     payStatus: PAY_STATUS_FROM_API[dto.payment_status ?? 0] ?? "pending",
-    // an Atmos payment is "Onlayn · karta (Atmos)" (it has a hold); the rest is the old way
+    // an Atmos payment is "Onlayn · karta (Atmos)": the list answer has `payment_kind` (its
+    // `payment_type` is 1 for these orders, which is "Click" in the old way, BLD-551); the rest is the old way
     payType:
-      dto.hold_id != null || dto.payment_method === "atmos"
+      dto.payment_kind === "atmos" || dto.hold_id != null || dto.payment_method === "atmos"
         ? "atmos"
         : payTypeFromApi(dto.payment_type, dto.payment_method),
     fulfillment,

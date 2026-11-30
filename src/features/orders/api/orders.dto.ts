@@ -15,6 +15,8 @@ export interface OrderListDto {
   payment_method?: string | null;
   /** a payment taken by Atmos has a hold: it is an online card payment */
   hold_id?: number | null;
+  /** the backend's own answer (BLD-547): `atmos` = card online, `on_delivery` = old orders */
+  payment_kind?: "atmos" | "on_delivery";
   delivery_type?: number;
   /** "site" | "ios" | "android" */
   channel?: string | null;
