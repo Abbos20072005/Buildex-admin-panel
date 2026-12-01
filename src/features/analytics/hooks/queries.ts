@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { imageSearchStatsApi, type ImageSearchFilters } from "../api/imageSearch.api";
 import { productFunnelApi, type FunnelFilters } from "../api/productFunnel.api";
 import { newCustomersApi, type NewCustomersPeriod } from "../api/newCustomers.api";
 import { orderStagesApi, type StageDelivery, type StagePeriod } from "../api/orderStages.api";
@@ -15,6 +16,16 @@ export function useProductFunnelQuery(filters: FunnelFilters, page: number, page
     // keep the rows on screen while the next page or filter loads
     placeholderData: keepPreviousData,
     staleTime: 30_000,
+  });
+}
+
+export function useImageSearchStatsQuery(filters: ImageSearchFilters) {
+  return useQuery({
+    queryKey: ["analytics", "image-search", filters],
+    queryFn: () => imageSearchStatsApi.get(filters),
+    // keep the numbers on screen while another period loads
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
   });
 }
 
