@@ -16,7 +16,7 @@ interface Props {
 }
 
 interface FormValues {
-  name: string;
+  names: { ru: string; uz: string };
   period: [Dayjs, Dayjs];
   isMain: boolean;
   isVisible: boolean;
@@ -31,7 +31,12 @@ export function SaleEditor({ id, onClose }: Props) {
   const { message } = App.useApp();
   const [form] = Form.useForm<FormValues>();
   // the API names: `discount_from` / `discount_to` are one "period" field in the form
-  const guard = useEditorForm(form, { discount_from: "period", discount_to: "period" });
+  const guard = useEditorForm(form, {
+    discount_from: "period",
+    discount_to: "period",
+    name_ru: ["names", "ru"],
+    name_uz: ["names", "uz"],
+  });
   const [files, setFilesState] = useState<SaleFiles>({});
   const setFile = (key: keyof SaleFiles) => (file: File) => {
     setFilesState((current) => ({ ...current, [key]: file }));
@@ -64,7 +69,7 @@ export function SaleEditor({ id, onClose }: Props) {
       return;
     }
     const input = {
-      name: values.name,
+      names: values.names,
       discountFrom: values.period[0].format(API_DATE),
       discountTo: values.period[1].format(API_DATE),
       isMain: values.isMain,
@@ -107,24 +112,33 @@ export function SaleEditor({ id, onClose }: Props) {
           disabled={saving}
           layout="vertical"
           initialValues={{
-            name: sale?.name ?? "",
+            names: sale?.names ?? { ru: "", uz: "" },
             period: sale ? [dayjs(sale.discountFrom), dayjs(sale.discountTo)] : undefined,
             isMain: sale?.isMain ?? false,
             isVisible: sale?.isVisible ?? true,
             products: sale?.products ?? [],
           }}
         >
-          <Form.Item
-            name="name"
-            label={
-              <>
-                {t("sales.name")} <span className="text-red-600">*</span>
-              </>
-            }
-            rules={[{ required: true, whitespace: true, message: t("sales.required") }]}
-          >
-            <Input maxLength={255} autoFocus />
-          </Form.Item>
+          <div className="grid gap-x-3 sm:grid-cols-2">
+            <Form.Item
+              name={["names", "ru"]}
+              label={
+                <>
+                  {t("sales.nameRu")} <span className="text-red-600">*</span>
+                </>
+              }
+              rules={[{ required: true, whitespace: true, message: t("sales.required") }]}
+            >
+              <Input maxLength={255} autoFocus />
+            </Form.Item>
+            <Form.Item
+              name={["names", "uz"]}
+              label={t("sales.nameUz")}
+              extra={t("sales.nameUzHint")}
+            >
+              <Input maxLength={255} />
+            </Form.Item>
+          </div>
 
           <Form.Item
             name="period"

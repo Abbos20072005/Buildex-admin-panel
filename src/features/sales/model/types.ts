@@ -12,7 +12,10 @@ export interface SaleProduct {
 /** Aksiya (Распродажа): a discount campaign with its products and a period. */
 export interface Sale {
   id: number;
+  /** the name in the language of the admin panel (the Russian one when the Uzbek one is empty) */
   name: string;
+  /** both names as saved: the editor shows them side by side */
+  names: { ru: string; uz: string };
   image: string | null;
   bgImage: string | null;
   /** YYYY-MM-DD */
@@ -29,7 +32,7 @@ export interface Sale {
 
 /** What the editor sends (POST / PATCH /admin/sales/); images go separately. */
 export interface SaleInput {
-  name: string;
+  names: { ru: string; uz: string };
   discountFrom: string;
   discountTo: string;
   isMain: boolean;

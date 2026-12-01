@@ -11,7 +11,10 @@ export interface SaleProductDto {
 
 export interface SaleDto {
   id: number;
+  /** the name in the language of the request (`Accept-Language`) */
   name: string;
+  name_ru?: string | null;
+  name_uz?: string | null;
   image?: string | null;
   bg_image?: string | null;
   discount_from: string;

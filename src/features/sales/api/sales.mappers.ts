@@ -14,6 +14,7 @@ export const mapSaleProduct = (dto: SaleProductDto): SaleProduct => ({
 export const mapSale = (dto: SaleDto): Sale => ({
   id: dto.id,
   name: dto.name,
+  names: { ru: dto.name_ru ?? dto.name ?? "", uz: dto.name_uz ?? "" },
   image: dto.image || null,
   bgImage: dto.bg_image || null,
   discountFrom: dto.discount_from,
@@ -31,9 +32,14 @@ export const filtersToQuery = (filters: SaleFilters): Query => ({
   is_main: filters.isMain,
 });
 
-/** `products` replaces the whole list: `[{ id }]`, an empty list is accepted. */
+/**
+ * `products` replaces the whole list: `[{ id }]`, an empty list is accepted. Both names are always
+ * sent as they are in the form, so saving one never changes the other (an empty Uzbek name makes
+ * the API give the Russian one).
+ */
 export const inputToDto = (input: SaleInput) => ({
-  name: input.name.trim(),
+  name_ru: input.names.ru.trim(),
+  name_uz: input.names.uz.trim(),
   discount_from: input.discountFrom,
   discount_to: input.discountTo,
   is_main: input.isMain,
