@@ -7,7 +7,7 @@ import { WidgetCard } from "@/shared/ui";
 
 type Mode = "desktop" | "mobile";
 
-/** How the banner looks: a wide strip on the site, a square card in the phone app. */
+/** How the banner looks: a wide strip on the site, a 740×420 card in the phone app. */
 export function BannerPreview({
   desktopSrc,
   mobileSrc,
@@ -17,7 +17,7 @@ export function BannerPreview({
 }) {
   const { t } = useTranslation();
   const [mode, setMode] = useState<Mode>("desktop");
-  // without a square picture the app falls back to the wide one
+  // without a mobile picture the app falls back to the wide one
   const phoneSrc = mobileSrc ?? desktopSrc;
 
   return (
@@ -48,7 +48,7 @@ export function BannerPreview({
       ) : (
         <div className="mx-auto w-56 rounded-[28px] border-[6px] border-slate-900 bg-white p-3">
           <div className="mb-2 text-xs font-bold">Buildex Go</div>
-          <div className="aspect-square overflow-hidden rounded-xl bg-slate-100">
+          <div className="aspect-[740/420] overflow-hidden rounded-xl bg-slate-100">
             {phoneSrc ? (
               <img src={phoneSrc} alt="" className="size-full object-cover" />
             ) : (

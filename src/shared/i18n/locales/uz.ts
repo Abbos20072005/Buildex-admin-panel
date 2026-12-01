@@ -149,10 +149,11 @@ export const uz = {
     endsAt: "Tugash",
     timezone: "Toshkent vaqti (UTC+5)",
     desktopImage: "Desktop · 1920×600, WebP/JPG",
-    mobileImage: "Mobil · 1080×1080",
+    mobileImage: "Mobil · 740×420",
     upload: "Yuklash",
+    ratioWarning: "Rasm nisbati mos emas ({{expected}} kerak): chetlari kesilib ketadi",
     imagesHint:
-      "Keng rasm — desktop, kvadrat — mobil. Kvadrat rasm mobil sayt va Buildex Go ilovasida ishlatiladi; bo‘lmasa, keng rasm ko‘rsatiladi.",
+      "Keng rasm — desktop, 740×420 — mobil. Mobil rasm mobil sayt va Buildex Go ilovasida ishlatiladi; bo‘lmasa, keng rasm ko‘rsatiladi.",
     remove: {
       desktop: "Desktop rasmni olib tashlash",
       mobile: "Mobil rasmni olib tashlash",
@@ -161,8 +162,8 @@ export const uz = {
     uzFallback:
       "O‘zbekcha rasm yuklanmasa, o‘zbekcha mijozga ruscha rasm ko‘rsatiladi. Rasmda matn bo‘lsa, har til uchun alohida yuklang.",
     library: "Media kutubxonasidan tanlash",
-    sizesHint: "Keng rasm — desktop, kvadrat — mobil.",
-    squareHint: "Kvadrat rasm mobil sayt va Buildex Go ilovasida ishlatiladi.",
+    sizesHint: "Keng rasm — desktop, 740×420 — mobil.",
+    squareHint: "Mobil (740×420) rasm mobil sayt va Buildex Go ilovasida ishlatiladi.",
     altText: "Alt matn",
     buttonText: "Tugma matni",
     endBeforeStart: "Tugash sanasi boshlanishdan keyin bo‘lishi kerak",

@@ -25,7 +25,7 @@ export interface BannerTarget {
 /** The language of a banner's pictures (they carry text, so every language has its own). */
 export type BannerLang = "uz" | "ru";
 
-/** The wide (16:5) and the square (1:1) picture of one language. */
+/** The wide (16:5) and the mobile (740×420) picture of one language. */
 export interface BannerPictures {
   desktop: string | null;
   mobile: string | null;

@@ -95,7 +95,7 @@ export function BannersTable({
       render: (_, banner) => (
         <span className="flex items-center gap-1.5">
           <Thumb src={banner.desktopImage} className="h-8 w-24" label="16:5" />
-          <Thumb src={banner.mobileImage} className="size-8" label="1:1" />
+          <Thumb src={banner.mobileImage} className="h-8 w-14" label="740×420" />
         </span>
       ),
     },
