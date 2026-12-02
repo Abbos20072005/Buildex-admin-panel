@@ -13,7 +13,16 @@ export type FaqPageKey = (typeof FAQ_PAGE_KEYS)[number];
 export const DEFAULT_PAGE_KEYS: FaqPageKey[] = ["faq"];
 
 /** The fixed categories (tabs of the site's FAQ page), in the order of the site. */
-export const FAQ_CATEGORIES = ["general", "technical", "payment", "orders", "delivery"] as const;
+export const FAQ_CATEGORIES = [
+  "general",
+  "technical",
+  "payment",
+  "orders",
+  "delivery",
+  "pickup",
+  "legal",
+  "pro",
+] as const;
 export type FaqCategory = (typeof FAQ_CATEGORIES)[number];
 
 export interface FaqItem {

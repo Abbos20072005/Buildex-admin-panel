@@ -364,11 +364,14 @@ export const uz = {
       pages: "Sahifalar",
     },
     categories: {
-      general: "Umumiy",
+      general: "Umumiy savollar",
       technical: "Texnik",
-      payment: "To‘lov",
-      orders: "Buyurtmalar",
+      payment: "Buyurtma va to‘lov",
+      orders: "Qaytarish va bekor qilish",
       delivery: "Yetkazib berish",
+      pickup: "Olib ketish va do‘konlar",
+      legal: "Yuridik shaxslar uchun",
+      pro: "PRO loyihalari",
     },
     pageKeys: {
       faq: "Savol-javoblar",

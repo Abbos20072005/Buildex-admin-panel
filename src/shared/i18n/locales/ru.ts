@@ -367,11 +367,14 @@ export const ru: Translation = {
       pages: "Страницы",
     },
     categories: {
-      general: "Общие",
+      general: "Общие вопросы",
       technical: "Технические",
-      payment: "Оплата",
-      orders: "Заказы",
+      payment: "Заказ и оплата",
+      orders: "Возврат и отмена",
       delivery: "Доставка",
+      pickup: "Самовывоз и магазины",
+      legal: "Для юридических лиц",
+      pro: "PRO-проекты",
     },
     pageKeys: {
       faq: "Вопросы и ответы",
