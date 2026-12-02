@@ -918,6 +918,8 @@ export const uz = {
       rate_limited: "So‘rovlar limiti",
       model_timeout: "AI o‘z vaqtida javob bermadi",
       model_error: "AI xatosi",
+      validation_failed: "So‘rov noto‘g‘ri",
+      vision_invalid_json: "AI noto‘g‘ri javob qaytardi",
       assistant_disabled: "Yordamchi o‘chiq",
     },
     channels: { all: "hammasi", web: "sayt", app: "ilova", telegram: "Telegram" },

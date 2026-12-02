@@ -916,6 +916,8 @@ export const ru: Translation = {
       rate_limited: "Лимит запросов",
       model_timeout: "ИИ не успел ответить",
       model_error: "Ошибка ИИ",
+      validation_failed: "Неверный запрос",
+      vision_invalid_json: "ИИ вернул неверный ответ",
       assistant_disabled: "Ассистент выключен",
     },
     channels: { all: "все", web: "сайт", app: "приложение", telegram: "Telegram" },
