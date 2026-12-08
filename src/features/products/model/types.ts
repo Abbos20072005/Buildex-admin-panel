@@ -108,6 +108,9 @@ export interface ProductDetail extends Omit<
   names: Localized;
   descriptions: Localized;
   shortDescriptions: Localized;
+  /** SEO texts of the product page; empty: the template of the site */
+  metaTitle: Localized;
+  metaDescription: Localized;
   links: ProductLinks;
   category: CategoryPath | null;
   images: ProductImage[];
@@ -157,6 +160,8 @@ export interface ProductPatch {
   names?: Partial<Localized>;
   descriptions?: Partial<Localized>;
   shortDescriptions?: Partial<Localized>;
+  metaTitle?: Partial<Localized>;
+  metaDescription?: Partial<Localized>;
   /** product ids in the wanted order; a kind that isn't here stays as it is */
   links?: Partial<Record<LinkKind, number[]>>;
   attributeValues?: AttributeValue[];
@@ -177,6 +182,8 @@ export interface ProductCreate {
   names: Partial<Localized>;
   descriptions: Partial<Localized>;
   shortDescriptions: Partial<Localized>;
+  metaTitle: Partial<Localized>;
+  metaDescription: Partial<Localized>;
   brandId: number | null;
   modelId: number | null;
   /** the item category (3rd level) */

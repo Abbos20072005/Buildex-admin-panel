@@ -2,7 +2,7 @@ import { Card, Form, Input, Segmented } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getLanguage, LANGUAGES, type LanguageCode } from "@/shared/i18n";
-import { RichTextEditor } from "@/shared/ui";
+import { RichTextEditor, SeoFields } from "@/shared/ui";
 
 /** Name and description with a language switcher (UZ / RU). */
 export function ProductContentCard() {
@@ -37,10 +37,14 @@ export function ProductContentCard() {
         key={`description-${lang}`}
         name={["descriptions", lang]}
         label={t("products.modal.description")}
-        className="mb-0"
       >
         <RichTextEditor minHeight={180} />
       </Form.Item>
+
+      <div className="border-t border-slate-100 pt-4">
+        <div className="font-semibold">SEO</div>
+        <SeoFields lang={lang} />
+      </div>
     </Card>
   );
 }

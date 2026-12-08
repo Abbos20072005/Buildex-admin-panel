@@ -20,6 +20,8 @@ export interface ProductFormValues {
   names: Localized;
   descriptions: Localized;
   shortDescriptions: Localized;
+  metaTitle: Localized;
+  metaDescription: Localized;
   links: ProductLinks;
   attributeValues: AttributeValue[];
   categoryId: number | null;
@@ -45,6 +47,10 @@ export const PRODUCT_ERROR_FIELDS: FieldMap = {
   related_products: ["links", "related"],
   alternative_products: ["links", "alternative"],
   cross_sell_products: ["links", "crossSell"],
+  meta_title_uz: ["metaTitle", "uz"],
+  meta_title_ru: ["metaTitle", "ru"],
+  meta_description_uz: ["metaDescription", "uz"],
+  meta_description_ru: ["metaDescription", "ru"],
   category: "categoryId",
   product_item_category: "categoryId",
   brand: "brandId",
@@ -78,6 +84,8 @@ export function emptyCreateValues(): ProductCreateValues {
     names: emptyLocalized(),
     descriptions: emptyLocalized(),
     shortDescriptions: emptyLocalized(),
+    metaTitle: emptyLocalized(),
+    metaDescription: emptyLocalized(),
     links: { related: [], alternative: [], crossSell: [] },
     attributeValues: [],
     categoryId: null,
@@ -112,6 +120,8 @@ export function toCreateInput(values: ProductCreateValues): ProductCreate {
     names: values.names,
     descriptions: values.descriptions,
     shortDescriptions: values.shortDescriptions,
+    metaTitle: values.metaTitle,
+    metaDescription: values.metaDescription,
     brandId: values.brandId,
     modelId: values.modelId,
     categoryId: values.categoryId,
@@ -169,6 +179,8 @@ export function placeholderProduct(
     names: emptyLocalized(),
     descriptions: emptyLocalized(),
     shortDescriptions: emptyLocalized(),
+    metaTitle: emptyLocalized(),
+    metaDescription: emptyLocalized(),
     links: { related: [], alternative: [], crossSell: [] },
     category: null,
     images,
@@ -191,6 +203,8 @@ export function toFormValues(product: ProductDetail): ProductFormValues {
     names: { ...product.names },
     descriptions: { ...product.descriptions },
     shortDescriptions: { ...product.shortDescriptions },
+    metaTitle: { ...product.metaTitle },
+    metaDescription: { ...product.metaDescription },
     links: {
       related: [...product.links.related],
       alternative: [...product.links.alternative],
@@ -229,6 +243,8 @@ export function buildPatch(product: ProductDetail, values: ProductFormValues): P
   patch.names = changedTexts(initial.names, values.names);
   patch.descriptions = changedTexts(initial.descriptions, values.descriptions);
   patch.shortDescriptions = changedTexts(initial.shortDescriptions, values.shortDescriptions);
+  patch.metaTitle = changedTexts(initial.metaTitle, values.metaTitle);
+  patch.metaDescription = changedTexts(initial.metaDescription, values.metaDescription);
 
   // a kind of link is sent only when its ids or their order changed
   for (const kind of LINK_KINDS) {

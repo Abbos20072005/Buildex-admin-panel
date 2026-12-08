@@ -10,6 +10,8 @@ export function mapBrand(dto: BrandDto): Brand {
     name: dto.name,
     names: { uz: text(dto.name_uz), ru: text(dto.name_ru) },
     descriptions: { uz: text(dto.description_uz), ru: text(dto.description_ru) },
+    metaTitle: { uz: text(dto.meta_title_uz), ru: text(dto.meta_title_ru) },
+    metaDescription: { uz: text(dto.meta_description_uz), ru: text(dto.meta_description_ru) },
     country: text(dto.country),
     image: dto.image || null,
     isVisible: dto.is_visible ?? true,
@@ -36,11 +38,21 @@ export function inputToFields(
 ): Record<string, string | boolean> {
   const name = input.name.trim();
   const keepUz = !!current && !!current.names.uz && current.names.uz !== current.names.ru;
+  // only the SEO texts that were changed are sent: saving the rest never clears them
+  const meta: Record<string, string> = {};
+  for (const lang of ["uz", "ru"] as const) {
+    const title = input.metaTitle[lang].trim();
+    const description = input.metaDescription[lang].trim();
+    if (title !== (current?.metaTitle[lang] ?? "")) meta[`meta_title_${lang}`] = title;
+    if (description !== (current?.metaDescription[lang] ?? ""))
+      meta[`meta_description_${lang}`] = description;
+  }
   return {
     name_ru: name,
     name_uz: keepUz ? current.names.uz : name,
     description_uz: input.descriptions.uz.trim(),
     description_ru: input.descriptions.ru.trim(),
+    ...meta,
     country: input.country.trim(),
     is_visible: input.isVisible,
     show_on_home: input.showOnHome,

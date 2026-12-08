@@ -9,6 +9,9 @@ export interface Brand {
   name: string;
   names: Localized;
   descriptions: Localized;
+  /** SEO texts of the brand page; empty: the template of the site */
+  metaTitle: Localized;
+  metaDescription: Localized;
   /** plain text, not translated */
   country: string;
   image: string | null;
@@ -25,6 +28,8 @@ export interface Brand {
 export interface BrandInput {
   name: string;
   descriptions: Localized;
+  metaTitle: Localized;
+  metaDescription: Localized;
   country: string;
   isVisible: boolean;
   showOnHome: boolean;

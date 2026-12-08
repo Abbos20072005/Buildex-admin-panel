@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getErrorMessage } from "@/shared/api";
 import { reportInvalid, useEditorForm } from "@/shared/form";
-import { ImageField } from "@/shared/ui";
+import { ImageField, SeoFields } from "@/shared/ui";
 import { useCreateBrand, useDeleteBrand, useUpdateBrand } from "../hooks/queries";
 import { COUNTRY_SUGGESTIONS } from "../model/constants";
 import type { Brand, BrandInput } from "../model/types";
@@ -18,6 +18,8 @@ interface Props {
 const emptyInput = (): BrandInput => ({
   name: "",
   descriptions: { uz: "", ru: "" },
+  metaTitle: { uz: "", ru: "" },
+  metaDescription: { uz: "", ru: "" },
   country: "",
   // a new brand starts hidden (saved as a draft)
   isVisible: false,
@@ -28,6 +30,8 @@ const emptyInput = (): BrandInput => ({
 const toInput = (brand: Brand): BrandInput => ({
   name: brand.names.ru || brand.names.uz || brand.name,
   descriptions: { ...brand.descriptions },
+  metaTitle: { ...brand.metaTitle },
+  metaDescription: { ...brand.metaDescription },
   country: brand.country,
   isVisible: brand.isVisible,
   showOnHome: brand.showOnHome,
@@ -178,6 +182,10 @@ export function BrandEditor({ brand, onClose }: Props) {
         <Form.Item name="code" label={t("brands.code")}>
           <Input maxLength={50} className="max-w-60" />
         </Form.Item>
+
+        <div className="mt-2 border-t border-slate-100 pt-4">
+          <SeoFields />
+        </div>
 
         <div className="mt-2 border-t border-slate-100 pt-4">
           <div className="mb-3 font-semibold">{t("brands.visibility")}</div>

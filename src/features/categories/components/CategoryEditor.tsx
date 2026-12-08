@@ -1,23 +1,10 @@
 import { CloseIcon } from "@/shared/icons";
-import {
-  Alert,
-  App,
-  Button,
-  Card,
-  Form,
-  Input,
-  Popconfirm,
-  Segmented,
-  Select,
-  Skeleton,
-  Switch,
-} from "antd";
+import { Alert, App, Button, Card, Form, Input, Popconfirm, Select, Skeleton, Switch } from "antd";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getErrorMessage } from "@/shared/api";
 import { reportInvalid, useConfirmIfDirty, useEditorForm } from "@/shared/form";
-import { LANGUAGES, type LanguageCode } from "@/shared/i18n";
-import { ImageField } from "@/shared/ui";
+import { ImageField, SeoFields } from "@/shared/ui";
 import { parentKey } from "../api/categories.mappers";
 import {
   useCategoryAttributesQuery,
@@ -39,9 +26,6 @@ import { CategoryDescription } from "./CategoryDescription";
 
 /** "create" — a new category; an item — that category is edited */
 export type CategoryEditorTarget = "create" | CategoryItem;
-
-const META_TITLE_LIMIT = 60;
-const META_DESCRIPTION_LIMIT = 160;
 
 const emptyValues = (): CategoryFormValues => ({
   names: { uz: "", ru: "" },
@@ -85,39 +69,6 @@ const levelForParent = (key: string): CategoryLevel => {
   return parent ? ((parent.level + 1) as CategoryLevel) : 1;
 };
 
-/** Text input with a "length / recommended limit" counter above it. */
-function CountedInput({
-  value = "",
-  onChange,
-  limit,
-  multiline,
-}: {
-  value?: string;
-  onChange?: (value: string) => void;
-  limit: number;
-  multiline?: boolean;
-}) {
-  return (
-    <div className="relative">
-      {multiline ? (
-        <Input.TextArea
-          value={value}
-          maxLength={255}
-          autoSize={{ minRows: 3, maxRows: 6 }}
-          onChange={(event) => onChange?.(event.target.value)}
-        />
-      ) : (
-        <Input value={value} maxLength={255} onChange={(event) => onChange?.(event.target.value)} />
-      )}
-      <div className="absolute -top-6 right-0 text-xs">
-        <span className={value.length > limit ? "text-red-600" : "text-slate-400"}>
-          {value.length} / {limit}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 interface FormProps {
   initial: CategoryFormValues;
   /** attributes before editing, to know whether the set changed */
@@ -148,7 +99,6 @@ function CategoryForm({
     setFilesState(next);
     guard.markDirty();
   };
-  const [seoLang, setSeoLang] = useState<LanguageCode>("uz");
 
   const save = useSaveCategory();
   const remove = useDeleteCategory();
@@ -326,34 +276,7 @@ function CategoryForm({
         )}
 
         <div className="mt-5 border-t border-slate-100 pt-4">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-semibold">SEO</span>
-            <Segmented
-              value={seoLang}
-              onChange={setSeoLang}
-              options={LANGUAGES.map((language) => ({
-                value: language.code,
-                label: language.short,
-              }))}
-            />
-          </div>
-          {/* the fields of both languages stay in the form, only the picked ones are shown */}
-          <Form.Item
-            key={`title-${seoLang}`}
-            name={["metaTitle", seoLang]}
-            label="Meta title"
-            className="mt-7"
-          >
-            <CountedInput limit={META_TITLE_LIMIT} />
-          </Form.Item>
-          <Form.Item
-            key={`description-${seoLang}`}
-            name={["metaDescription", seoLang]}
-            label="Meta description"
-            className="mt-7"
-          >
-            <CountedInput limit={META_DESCRIPTION_LIMIT} multiline />
-          </Form.Item>
+          <SeoFields />
         </div>
 
         <CategoryDescription />

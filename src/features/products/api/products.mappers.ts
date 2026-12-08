@@ -150,6 +150,8 @@ export function mapProductDetail(dto: ProductDto): ProductDetail {
     names: { uz: text(dto.name_uz), ru: text(dto.name_ru) },
     descriptions: { uz: text(dto.description_uz), ru: text(dto.description_ru) },
     shortDescriptions: { uz: text(dto.short_description_uz), ru: text(dto.short_description_ru) },
+    metaTitle: { uz: text(dto.meta_title_uz), ru: text(dto.meta_title_ru) },
+    metaDescription: { uz: text(dto.meta_description_uz), ru: text(dto.meta_description_ru) },
     links: mapLinks(dto),
     category: categoryPath(dto.product_item_category),
     images: (dto.images ?? []).map((image) => ({ id: image.id, url: image.image })),
@@ -235,6 +237,10 @@ export function createToDto(input: ProductCreate): Record<string, unknown> {
     if (name) dto[`name_${lang}`] = name;
     if (description) dto[`description_${lang}`] = description;
     if (short) dto[`short_description_${lang}`] = short;
+    const metaTitle = filled(input.metaTitle[lang] ?? "");
+    const metaDescription = filled(input.metaDescription[lang] ?? "");
+    if (metaTitle) dto[`meta_title_${lang}`] = metaTitle;
+    if (metaDescription) dto[`meta_description_${lang}`] = metaDescription;
   }
   if (input.brandId) dto.brand = input.brandId;
   if (input.modelId) dto.product_model = input.modelId;
@@ -275,6 +281,9 @@ export function patchToDto(patch: ProductPatch): Partial<Record<string, unknown>
       dto[`description_${lang}`] = patch.descriptions[lang];
     if (patch.shortDescriptions?.[lang] !== undefined)
       dto[`short_description_${lang}`] = patch.shortDescriptions[lang];
+    if (patch.metaTitle?.[lang] !== undefined) dto[`meta_title_${lang}`] = patch.metaTitle[lang];
+    if (patch.metaDescription?.[lang] !== undefined)
+      dto[`meta_description_${lang}`] = patch.metaDescription[lang];
   }
   for (const kind of LINK_KINDS) {
     const ids = patch.links?.[kind];

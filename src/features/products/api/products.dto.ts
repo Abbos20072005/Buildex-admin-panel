@@ -101,6 +101,10 @@ export interface ProductDto extends ProductListDto {
   description_uz?: string | null;
   description_ru?: string | null;
   description_en?: string | null;
+  meta_title_uz?: string | null;
+  meta_title_ru?: string | null;
+  meta_description_uz?: string | null;
+  meta_description_ru?: string | null;
   weight?: string | null;
   length?: string | null;
   width?: string | null;

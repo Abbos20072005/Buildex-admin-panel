@@ -9,6 +9,10 @@ export interface BrandDto {
   description_uz?: string | null;
   description_ru?: string | null;
   description_en?: string | null;
+  meta_title_uz?: string | null;
+  meta_title_ru?: string | null;
+  meta_description_uz?: string | null;
+  meta_description_ru?: string | null;
   country?: string | null;
   image?: string | null;
   is_visible?: boolean;

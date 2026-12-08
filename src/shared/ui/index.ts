@@ -9,6 +9,7 @@ export { BulkBar, type BulkOption } from "./BulkBar";
 export { RecordsTable, type RowMenuItem } from "./RecordsTable";
 export { useRowSelection } from "./useRowSelection";
 export { RichTextEditor } from "./RichTextEditor";
+export { SeoFields } from "./SeoFields";
 export { StatCard } from "./StatCard";
 export { CardLink, WidgetCard } from "./WidgetCard";
 export { BarListSkeleton, Bone, ChartSkeleton, DonutSkeleton, TableSkeleton } from "./skeletons";
