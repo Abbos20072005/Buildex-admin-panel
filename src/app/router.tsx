@@ -87,6 +87,9 @@ const ProductFunnelPage = lazy(() =>
 const ImageSearchStatsPage = lazy(() =>
   import("@/pages/ImageSearchStatsPage").then((m) => ({ default: m.ImageSearchStatsPage })),
 );
+const AssistantStatsPage = lazy(() =>
+  import("@/pages/AssistantStatsPage").then((m) => ({ default: m.AssistantStatsPage })),
+);
 const HomePage = lazy(() => import("@/pages/HomePage").then((m) => ({ default: m.HomePage })));
 const StaffPage = lazy(() => import("@/pages/StaffPage").then((m) => ({ default: m.StaffPage })));
 const ChangePasswordPage = lazy(() =>
@@ -108,6 +111,7 @@ const PAGES: Record<string, ReactNode> = {
   "/analytics/sales": <SalesAnalyticsPage />,
   "/analytics/funnel": <ProductFunnelPage />,
   "/analytics/image-search": <ImageSearchStatsPage />,
+  "/analytics/assistant": <AssistantStatsPage />,
   "/today": <TodayPage />,
   "/orders": <OrdersPage />,
   "/customers": <CustomersPage />,

@@ -1,14 +1,12 @@
 import { Table, type TableColumnsType } from "antd";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import { oneDecimal, percent } from "@/features/dashboard";
+import { percent } from "@/features/dashboard";
 import { formatNumber } from "@/shared/lib/format";
 import type { ImageSearchRow, ImageSearchShare, ImageSearchStats } from "../api/imageSearch.api";
+import { duration } from "../lib/duration";
 import { ShareBars } from "./ShareBars";
-
-/** "850 ms", "1,2 s"; `null` — nobody reached the AI that day */
-const duration = (ms: number | null) =>
-  ms === null ? "—" : ms < 1000 ? `${Math.round(ms)} ms` : `${oneDecimal(ms / 1000)} s`;
+import { Stat } from "./Stat";
 
 const usd = (value: number) => `$${value.toFixed(value < 1 ? 3 : 2)}`;
 
@@ -17,18 +15,6 @@ const shareOf = (shares: ImageSearchShare[], key: string) =>
 
 const errorsPercent = (row: ImageSearchRow) =>
   row.errors.reduce((sum, share) => sum + share.percent, 0);
-
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="text-sm font-semibold text-slate-500">{label}</div>
-      <div className="mt-2 text-2xl leading-none font-extrabold tracking-tight tabular-nums">
-        {value}
-      </div>
-      {hint && <div className="mt-2 text-xs text-slate-500">{hint}</div>}
-    </div>
-  );
-}
 
 /** Tahlil → Rasm qidiruvi: the requests of the search by a photo, day by day (no photos, no people). */
 export function ImageSearchStatsView({ data }: { data: ImageSearchStats }) {

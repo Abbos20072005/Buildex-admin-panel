@@ -106,6 +106,7 @@ export const NAVIGATION: NavItem[] = [
       { path: "/analytics/sales", label: "nav.sales" },
       { path: "/analytics/funnel", label: "nav.productFunnel" },
       { path: "/analytics/image-search", label: "nav.imageSearchStats" },
+      { path: "/analytics/assistant", label: "nav.assistantStats" },
       { path: "/analytics/launch", label: "nav.launchMetrics" },
     ],
   },

@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { assistantStatsApi, type AssistantFilters } from "../api/assistant.api";
 import { imageSearchStatsApi, type ImageSearchFilters } from "../api/imageSearch.api";
 import { productFunnelApi, type FunnelFilters } from "../api/productFunnel.api";
 import { newCustomersApi, type NewCustomersPeriod } from "../api/newCustomers.api";
@@ -23,6 +24,16 @@ export function useImageSearchStatsQuery(filters: ImageSearchFilters) {
   return useQuery({
     queryKey: ["analytics", "image-search", filters],
     queryFn: () => imageSearchStatsApi.get(filters),
+    // keep the numbers on screen while another period loads
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+  });
+}
+
+export function useAssistantStatsQuery(filters: AssistantFilters) {
+  return useQuery({
+    queryKey: ["analytics", "assistant", filters],
+    queryFn: () => assistantStatsApi.get(filters),
     // keep the numbers on screen while another period loads
     placeholderData: keepPreviousData,
     staleTime: 60_000,
