@@ -218,7 +218,6 @@ export interface ProductFilters {
   isActive?: boolean;
   inStock?: boolean;
   hasDiscount?: boolean;
-  purchasable?: boolean;
   erpActive?: boolean;
   /** true: the products without an IKPU code; false: those that have one */
   ikpuMissing?: boolean;

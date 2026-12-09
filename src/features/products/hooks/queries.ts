@@ -31,23 +31,29 @@ export function useProductsQuery(params: Omit<ProductsListParams, "lang">) {
 
 /**
  * Counter of every tab. GET /products/stats/ counts over the same filters as the list, so
- * one call per publish status gives all numbers: the "sold out" tab is the `out_of_stock`
- * of published products, "inactive" is the `inactive` of the whole list.
+ * one call per tab gives all numbers: the "published" tab counts the products the site shows
+ * (`is_active`, BLD-661), the "sold out" tab is the `out_of_stock` of every published product,
+ * "inactive" is the `inactive` of the whole list.
  */
 export function useProductTabCountsQuery(filters: ProductFilters) {
   return useQuery({
     queryKey: productKeys.tabCounts(filters),
     queryFn: async (): Promise<Record<ProductTab, number>> => {
-      const [all, published, draft, review] = await Promise.all([
+      const [all, published, shown, hidden, draft, draftLive, review] = await Promise.all([
         productsApi.stats(filters),
         productsApi.stats({ ...filters, publishStatus: "published" }),
+        productsApi.stats({ ...filters, publishStatus: "published", isActive: true }),
+        productsApi.stats({ ...filters, publishStatus: "published", isActive: false }),
         productsApi.stats({ ...filters, publishStatus: "draft" }),
+        productsApi.stats({ ...filters, publishStatus: "draft", isActive: true }),
         productsApi.stats({ ...filters, publishStatus: "review" }),
       ]);
       return {
         all: all.total,
-        published: published.total,
+        published: shown.total,
+        hidden: hidden.total,
         draft: draft.total,
+        draftLive: draftLive.total,
         review: review.total,
         soldOut: published.outOfStock,
         inactive: all.inactive,

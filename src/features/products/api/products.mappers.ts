@@ -202,7 +202,6 @@ export function filtersToQuery(filters: ProductFilters): Query {
     is_active: filters.isActive,
     in_stock: filters.inStock,
     has_discount: filters.hasDiscount,
-    purchasable: filters.purchasable,
     erp_active: filters.erpActive,
     ikpu_missing: filters.ikpuMissing,
     min_price: filters.minPrice,

@@ -26,7 +26,6 @@ const PARAM = {
   unit: "unit",
   inStock: "stock",
   hasDiscount: "disc",
-  purchasable: "buy",
   erpActive: "erp",
   ikpuMissing: "ikpu",
   minPrice: "min",
@@ -45,7 +44,6 @@ const FILTER_KEYS: ParamKey[] = [
   "unit",
   "inStock",
   "hasDiscount",
-  "purchasable",
   "erpActive",
   "ikpuMissing",
   "minPrice",
@@ -94,7 +92,6 @@ export function useProductListState() {
   const unit = unitParam && UNITS.includes(unitParam) ? unitParam : undefined;
   const inStock = toBool(params.get(PARAM.inStock));
   const hasDiscount = toBool(params.get(PARAM.hasDiscount));
-  const purchasable = toBool(params.get(PARAM.purchasable));
   const erpActive = toBool(params.get(PARAM.erpActive));
   const ikpuMissing = toBool(params.get(PARAM.ikpuMissing));
   const minPrice = toNumber(params.get(PARAM.minPrice));
@@ -112,7 +109,6 @@ export function useProductListState() {
       unit,
       inStock,
       hasDiscount,
-      purchasable,
       erpActive,
       ikpuMissing,
       minPrice,
@@ -128,7 +124,6 @@ export function useProductListState() {
       unit,
       inStock,
       hasDiscount,
-      purchasable,
       erpActive,
       ikpuMissing,
       minPrice,

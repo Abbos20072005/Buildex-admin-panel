@@ -17,7 +17,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-type BoolKey = "inStock" | "hasDiscount" | "purchasable" | "erpActive" | "ikpuMissing";
+type BoolKey = "inStock" | "hasDiscount" | "erpActive" | "ikpuMissing";
 
 /** "Yes / No" select for a boolean API filter. */
 function BoolSelect({
@@ -91,10 +91,6 @@ export function ProductsFilterPanel({ state }: { state: ProductListState }) {
 
         <Field label={t("products.filter.discount")}>
           <BoolSelect name="hasDiscount" filters={filters} onChange={setFilter} />
-        </Field>
-
-        <Field label={t("products.filter.purchasable")}>
-          <BoolSelect name="purchasable" filters={filters} onChange={setFilter} />
         </Field>
 
         <Field label={t("products.filter.erp")}>

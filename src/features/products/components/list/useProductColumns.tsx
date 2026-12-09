@@ -2,6 +2,7 @@ import { Tag, type TableColumnsType } from "antd";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/shared/lib/format";
+import { siteMismatch } from "../../lib/siteMismatch";
 import type { Product, ProductSort } from "../../model/types";
 import {
   ErpMark,
@@ -9,6 +10,7 @@ import {
   ProductStock,
   ProductThumb,
   PublishStatusTag,
+  SiteMismatchTag,
 } from "../ProductBits";
 
 const sortOrder = (sort: ProductSort, field: string) =>
@@ -80,7 +82,8 @@ export function useProductColumns(sort: ProductSort): TableColumnsType<Product> 
         render: (_, product) => (
           <div className="flex flex-col items-start gap-1">
             <PublishStatusTag status={product.publishStatus} />
-            {!product.isActive && (
+            <SiteMismatchTag product={product} />
+            {!product.isActive && !siteMismatch(product) && (
               <Tag variant="filled" className="m-0">
                 {t("products.inactive")}
               </Tag>

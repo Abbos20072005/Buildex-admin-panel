@@ -8,6 +8,7 @@ import {
   ProductStock,
   ProductThumb,
   PublishStatusTag,
+  SiteMismatchTag,
 } from "../ProductBits";
 
 interface Props {
@@ -31,8 +32,9 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: numbe
     >
       <div className="relative">
         <ProductThumb src={product.image} alt={product.name} className="aspect-[4/3] w-full" />
-        <div className="absolute top-2 left-2 flex gap-1">
+        <div className="absolute top-2 left-2 flex flex-wrap gap-1">
           <PublishStatusTag status={product.publishStatus} />
+          <SiteMismatchTag product={product} />
         </div>
       </div>
 

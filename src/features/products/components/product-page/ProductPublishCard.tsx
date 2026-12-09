@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { getReadiness } from "../../lib/readiness";
 import { PUBLISH_STATUSES } from "../../model/constants";
 import type { ProductDetail } from "../../model/types";
-import { PublishStatusTag } from "../ProductBits";
+import { PublishStatusTag, SiteMismatchTag } from "../ProductBits";
 import { withFormValues, type ProductFormValues } from "./form";
 import { ReadinessChecklist } from "./ReadinessChecklist";
 
@@ -20,7 +20,12 @@ export function ProductPublishCard({ product }: { product: ProductDetail }) {
   return (
     <Card
       title={t("products.modal.publish")}
-      extra={<PublishStatusTag status={product.publishStatus} />}
+      extra={
+        <span className="inline-flex flex-wrap items-center justify-end gap-1">
+          <PublishStatusTag status={product.publishStatus} />
+          <SiteMismatchTag product={product} />
+        </span>
+      }
     >
       <div className="mb-2 flex items-center justify-between">
         <span className="font-semibold">{t("products.modal.readiness")}</span>

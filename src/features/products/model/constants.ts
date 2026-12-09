@@ -10,12 +10,15 @@ export const PUBLISH_STATUS_COLOR: Record<PublishStatus, string> = {
   review: "gold",
 };
 
-export type ProductTab = "all" | "published" | "draft" | "review" | "soldOut" | "inactive";
+export type ProductTab =
+  "all" | "published" | "hidden" | "draft" | "draftLive" | "review" | "soldOut" | "inactive";
 
 export const PRODUCT_TABS: ProductTab[] = [
   "all",
   "published",
+  "hidden",
   "draft",
+  "draftLive",
   "review",
   "soldOut",
   "inactive",
@@ -24,8 +27,13 @@ export const PRODUCT_TABS: ProductTab[] = [
 /** Extra list filters each tab adds on top of the filter panel. */
 export const TAB_FILTERS: Record<ProductTab, ProductFilters> = {
   all: {},
-  published: { publishStatus: "published" },
+  // "published" is what the site shows: the admin status and the site flag agree (BLD-661)
+  published: { publishStatus: "published", isActive: true },
+  // published here, but not on the site
+  hidden: { publishStatus: "published", isActive: false },
   draft: { publishStatus: "draft" },
+  // a draft here, but on the site
+  draftLive: { publishStatus: "draft", isActive: true },
   review: { publishStatus: "review" },
   // published, but nothing left in stock
   soldOut: { publishStatus: "published", inStock: false },

@@ -3,6 +3,7 @@ import { Tag, Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
 import { clsx } from "@/shared/lib/clsx";
 import { formatNumber } from "@/shared/lib/format";
+import { siteMismatch } from "../lib/siteMismatch";
 import { PUBLISH_STATUS_COLOR } from "../model/constants";
 import type { Product, PublishStatus } from "../model/types";
 
@@ -11,6 +12,29 @@ export function PublishStatusTag({ status }: { status: PublishStatus }) {
   return (
     <Tag color={PUBLISH_STATUS_COLOR[status]} variant="filled" className="m-0 font-semibold">
       {t(`publishStatus.${status}`)}
+    </Tag>
+  );
+}
+
+/**
+ * The label of a product whose status and site flag disagree (BLD-661): published but not on the
+ * site, or a draft that the site shows.
+ */
+export function SiteMismatchTag({
+  product,
+}: {
+  product: { publishStatus: PublishStatus; isActive: boolean };
+}) {
+  const { t } = useTranslation();
+  const kind = siteMismatch(product);
+  if (!kind) return null;
+  return (
+    <Tag
+      color={kind === "hidden" ? "volcano" : "purple"}
+      variant="filled"
+      className="m-0 font-semibold"
+    >
+      {t(`products.siteMismatch.${kind}`)}
     </Tag>
   );
 }
