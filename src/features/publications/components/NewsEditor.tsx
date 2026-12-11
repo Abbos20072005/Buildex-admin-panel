@@ -14,7 +14,13 @@ interface Props {
   onClose: () => void;
 }
 
-type FormValues = Pick<NewsInput, "title" | "description">;
+/** the slug and the author exist only in Uzbek and Russian (BLD-693) */
+const SEO_LANGS = ["uz", "ru"] as const;
+
+type FormValues = Pick<
+  NewsInput,
+  "title" | "description" | "slug" | "authorName" | "authorPosition"
+>;
 
 /** News: translated title and text, and a picture (required when created). */
 export function NewsEditor({ id, onClose }: Props) {
@@ -93,6 +99,9 @@ export function NewsEditor({ id, onClose }: Props) {
           initialValues={{
             title: item?.title ?? emptyLocalized(),
             description: item?.description ?? emptyLocalized(),
+            slug: item?.slug ?? emptyLocalized(),
+            authorName: item?.authorName ?? emptyLocalized(),
+            authorPosition: item?.authorPosition ?? emptyLocalized(),
           }}
         >
           <LangTabs value={lang} onChange={setLang} />
@@ -109,6 +118,35 @@ export function NewsEditor({ id, onClose }: Props) {
             lang={lang}
             kind="rich"
             requiredMessage={t("publications.ruRequired")}
+          />
+          <LocalizedField
+            name="slug"
+            label={t("publications.fields.slug")}
+            lang={lang}
+            maxLength={255}
+            optional
+            langs={SEO_LANGS}
+            extra={t("publications.slugHint")}
+            requiredMessage=""
+          />
+          <LocalizedField
+            name="authorName"
+            label={t("publications.fields.authorName")}
+            lang={lang}
+            maxLength={255}
+            optional
+            langs={SEO_LANGS}
+            extra={t("publications.authorHint")}
+            requiredMessage=""
+          />
+          <LocalizedField
+            name="authorPosition"
+            label={t("publications.fields.authorPosition")}
+            lang={lang}
+            maxLength={255}
+            optional
+            langs={SEO_LANGS}
+            requiredMessage=""
           />
 
           <div className="mb-1.5 text-sm">

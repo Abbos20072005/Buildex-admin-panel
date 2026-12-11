@@ -27,11 +27,20 @@ export interface NewsItem {
   description: Localized;
   image: string | null;
   createdAt: string;
+  /** the text addresses of the site, `<title>-<id>` (BLD-693); "" until the backend gives them */
+  slug: Localized;
+  /** the author shown in the Article markup of the site (BLD-693); "" when none */
+  authorName: Localized;
+  authorPosition: Localized;
 }
 
 export interface NewsInput {
   title: Localized;
   description: Localized;
+  /** an empty slug is left to the backend, which makes it from the title */
+  slug: Localized;
+  authorName: Localized;
+  authorPosition: Localized;
   /** required on create; a new file replaces the saved one */
   image?: File;
 }

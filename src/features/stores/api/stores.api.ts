@@ -35,6 +35,7 @@ interface BranchDto {
   schedule?: ScheduleDayDto[] | null;
   is_open_now?: boolean;
   phone_number?: string | null;
+  email?: string | null;
   image?: string | null;
   is_active?: boolean;
   position?: number;
@@ -57,6 +58,7 @@ const mapStore = (dto: BranchDto): Store => ({
   schedule: normalizeSchedule(dto.schedule),
   isOpenNow: dto.is_open_now ?? false,
   phone: text(dto.phone_number),
+  email: text(dto.email),
   image: dto.image || null,
   isActive: dto.is_active ?? true,
   position: dto.position ?? 0,
@@ -95,6 +97,7 @@ const inputToDto = (input: StoreInput) => ({
     close_time: item.isOpen ? item.closeTime : null,
   })),
   phone_number: phoneToDto(input.phone),
+  email: nullable(input.email),
   is_active: input.isActive,
   code: nullable(input.code),
 });

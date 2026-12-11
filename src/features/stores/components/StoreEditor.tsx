@@ -35,7 +35,7 @@ const FIELD_MAP = {
   is_active: "isActive",
 } as const;
 
-const emptyInput =(): StoreInput => ({
+const emptyInput = (): StoreInput => ({
   names: { uz: "", ru: "" },
   addresses: { uz: "", ru: "" },
   landmarks: { uz: "", ru: "" },
@@ -45,6 +45,7 @@ const emptyInput =(): StoreInput => ({
   longitude: null,
   schedule: defaultSchedule(),
   phone: "",
+  email: "",
   isActive: true,
   code: "",
 });
@@ -62,6 +63,7 @@ const toInput = (store: Store): StoreInput => ({
   longitude: store.longitude,
   schedule: store.schedule.map((item) => ({ ...item })),
   phone: nationalDigits(store.phone),
+  email: store.email,
   isActive: store.isActive,
   code: store.code,
 });
@@ -173,7 +175,9 @@ export function StoreEditor({ store, onClose }: Props) {
             options={LANGS.map((code) => ({
               value: code,
               label: (
-                <span className={badLangs.includes(code) ? "font-semibold text-red-600" : undefined}>
+                <span
+                  className={badLangs.includes(code) ? "font-semibold text-red-600" : undefined}
+                >
                   {code.toUpperCase()}
                   {badLangs.includes(code) && " ●"}
                 </span>
@@ -226,6 +230,14 @@ export function StoreEditor({ store, onClose }: Props) {
               placeholder="90 123 45 67"
               className="font-mono"
             />
+          </Form.Item>
+          <Form.Item
+            name="email"
+            label={t("stores.email")}
+            extra={t("stores.emailHint")}
+            rules={[{ type: "email", message: t("stores.emailInvalid") }]}
+          >
+            <Input maxLength={254} placeholder="shop@buildex.uz" />
           </Form.Item>
           <Form.Item name="type" label={t("stores.type")}>
             <Select

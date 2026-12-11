@@ -12,6 +12,12 @@ interface Props {
   maxLength?: number;
   /** shown when the Russian (required) value is empty */
   requiredMessage: string;
+  /** no language is required (a field the backend can fill itself or leave empty) */
+  optional?: boolean;
+  /** only these languages have a field (the rest of the API has no such field) */
+  langs?: readonly ContentLang[];
+  /** a hint under the field */
+  extra?: string;
 }
 
 /** One translated field: three form items (uz / ru / en), only the active language is visible. */
@@ -22,21 +28,25 @@ export function LocalizedField({
   kind = "text",
   maxLength,
   requiredMessage,
+  optional = false,
+  langs = CONTENT_LANGS,
+  extra,
 }: Props) {
   return (
     <>
-      {CONTENT_LANGS.map((code) => (
+      {langs.map((code) => (
         <Form.Item
           key={code}
           name={[name, code]}
           hidden={code !== lang}
+          extra={code === lang ? extra : undefined}
           label={
             <>
-              {label} {code === "ru" && <span className="text-red-600">*</span>}
+              {label} {code === "ru" && !optional && <span className="text-red-600">*</span>}
             </>
           }
           rules={
-            code === "ru"
+            code === "ru" && !optional
               ? [
                   {
                     validator: (_, value: string | undefined) =>

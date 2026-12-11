@@ -32,6 +32,8 @@ export interface Store {
   isOpenNow: boolean;
   /** "+998901234567" */
   phone: string;
+  /** the email of the store (BLD-693); "" when none */
+  email: string;
   image: string | null;
   isActive: boolean;
   /** the order of the list on the site */
@@ -66,6 +68,7 @@ export interface StoreInput {
   schedule: ScheduleDay[];
   /** the 9 digits after +998 */
   phone: string;
+  email: string;
   isActive: boolean;
   code: string;
 }
