@@ -120,6 +120,7 @@ export const NAVIGATION_BOTTOM: NavItem[] = [
     label: "nav.systemSettings",
     icon: <SettingsIcon />,
     children: [
+      { path: "/settings/company", label: "nav.company" },
       { path: "/settings/stores", label: "nav.stores" },
       { path: "/settings/staff", label: "nav.staff" },
     ],

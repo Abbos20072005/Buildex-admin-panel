@@ -91,6 +91,9 @@ const AssistantStatsPage = lazy(() =>
   import("@/pages/AssistantStatsPage").then((m) => ({ default: m.AssistantStatsPage })),
 );
 const HomePage = lazy(() => import("@/pages/HomePage").then((m) => ({ default: m.HomePage })));
+const CompanyPage = lazy(() =>
+  import("@/pages/CompanyPage").then((m) => ({ default: m.CompanyPage })),
+);
 const StaffPage = lazy(() => import("@/pages/StaffPage").then((m) => ({ default: m.StaffPage })));
 const ChangePasswordPage = lazy(() =>
   import("@/pages/ChangePasswordPage").then((m) => ({ default: m.ChangePasswordPage })),
@@ -116,6 +119,7 @@ const PAGES: Record<string, ReactNode> = {
   "/orders": <OrdersPage />,
   "/customers": <CustomersPage />,
   "/managers": <ManagersPage />,
+  "/settings/company": <CompanyPage />,
   "/settings/stores": <StoresPage />,
   "/settings/staff": <StaffPage />,
   "/products": <ProductsPage />,
