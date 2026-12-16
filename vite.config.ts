@@ -38,7 +38,10 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       // In dev the app calls /api/... on its own origin and Vite forwards it — no CORS issues locally.
-      proxy: { "/api": { target, changeOrigin: true, secure: true } },
+      proxy: {
+        "/api": { target, changeOrigin: true, secure: true },
+        "/ws": { target, changeOrigin: true, secure: true, ws: true },
+      },
     },
   };
 });

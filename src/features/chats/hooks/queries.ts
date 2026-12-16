@@ -5,14 +5,54 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { session } from "@/shared/api";
+import { env } from "@/shared/config/env";
 import { chatsApi } from "../api/chats.api";
 import type { ChatListParams, ReplyInput } from "../model/types";
 
 const ALL = ["chats"] as const;
 
-/** There is no websocket: the panel asks again every few seconds while the tab is open. */
+/** New messages do not come through the websocket: the panel asks again every few seconds. */
 const LIST_POLL_MS = 15_000;
 const THREAD_POLL_MS = 8_000;
+
+/**
+ * `ws/admin/chats/` says who has read what, so ✓ turns into ✓✓ at once. Events missed while the
+ * socket was down are not sent again: the chats are asked again on every (re)connection.
+ */
+export function useReadEvents() {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    let socket: WebSocket;
+    let timer: number;
+    let stopped = false;
+    const refresh = () => void queryClient.invalidateQueries({ queryKey: ALL });
+    const connect = () => {
+      const base = (env.apiUrl || window.location.origin).replace(/^http/, "ws");
+      const token = encodeURIComponent(session.accessToken ?? "");
+      socket = new WebSocket(`${base}/ws/admin/chats/?token=${token}`);
+      socket.onopen = refresh;
+      socket.onmessage = (event) => {
+        if (JSON.parse(event.data).type === "read") refresh();
+      };
+      socket.onclose = ({ code }) => {
+        if (stopped) return;
+        // 4001: the token expired; an ordinary request renews it before the next try
+        const renewed = code === 4001 ? chatsApi.stats().catch(() => undefined) : undefined;
+        void Promise.resolve(renewed).then(() => {
+          if (!stopped) timer = window.setTimeout(connect, 5_000);
+        });
+      };
+    };
+    connect();
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+      socket.close();
+    };
+  }, [queryClient]);
+}
 
 export function useChatStatsQuery() {
   return useQuery({

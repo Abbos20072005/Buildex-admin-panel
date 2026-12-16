@@ -10,6 +10,7 @@ import {
   useChatQuery,
   useChatsQuery,
   useChatStatsQuery,
+  useReadEvents,
   type ChatFilter,
 } from "@/features/chats";
 import { getErrorMessage } from "@/shared/api";
@@ -47,6 +48,7 @@ export function ChatsPage() {
     setParams(copy, { replace: true });
   };
 
+  useReadEvents();
   const stats = useChatStatsQuery();
   const list = useChatsQuery({
     filter,
