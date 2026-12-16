@@ -133,7 +133,9 @@ export function MessageBubble({ message, grouped }: Props) {
           >
             {edited && <span>{t("chats.message.edited")}</span>}
             {chatTime(message.createdAt)}
-            {mine && <MessageStatus state="sent" />}
+            {mine && (
+              <MessageStatus state={message.isRead ? "read" : "sent"} readAt={message.readAt} />
+            )}
           </span>
         </div>
       )}

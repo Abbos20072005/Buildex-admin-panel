@@ -59,16 +59,6 @@ export function useChatQuery(id: number | null) {
   });
 }
 
-/** The customer's messages in a row at the end of a chat; reloaded only when the chat grows. */
-export function useUnansweredStreakQuery(chatId: number, messagesCount: number, enabled: boolean) {
-  return useQuery({
-    queryKey: [...ALL, "streak", chatId, messagesCount],
-    queryFn: () => chatsApi.unansweredStreak(chatId),
-    enabled,
-    staleTime: Infinity,
-  });
-}
-
 export function useChatMessagesQuery(chatId: number | null) {
   return useQuery({
     queryKey: [...ALL, "messages", chatId],
@@ -83,6 +73,15 @@ function useRefresh() {
   const queryClient = useQueryClient();
   // returns the promise: a mutation waits for the reload before it counts as done
   return () => queryClient.invalidateQueries({ queryKey: ALL });
+}
+
+export function useMarkRead() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: ({ chatId, lastId }: { chatId: number; lastId: number }) =>
+      chatsApi.markRead(chatId, lastId),
+    onSuccess: refresh,
+  });
 }
 
 export function useReply() {

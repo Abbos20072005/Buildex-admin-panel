@@ -3,11 +3,9 @@ import { Empty, Skeleton, Spin } from "antd";
 import { useTranslation } from "react-i18next";
 import { clsx } from "@/shared/lib/clsx";
 import { InitialsAvatar } from "@/shared/ui";
-import { useUnansweredStreakQuery } from "../hooks/queries";
 import { chatTime, chatTitle } from "../lib/display";
-import { isWaiting, unreadCount, useSeen } from "../lib/seen";
 import type { Chat } from "../model/types";
-import { Tick } from "./MessageStatus";
+import { DoubleTick, Tick } from "./MessageStatus";
 
 interface Props {
   items: Chat[];
@@ -24,9 +22,10 @@ function Preview({ chat }: { chat: Chat }) {
   const { t } = useTranslation();
   const last = chat.lastMessage;
   if (!last) return <span className="italic">{t("chats.noMessages")}</span>;
+  const Mark = last.isRead ? DoubleTick : Tick;
   return (
     <>
-      {last.isAnswer && <Tick className="mr-1 inline-block align-text-bottom text-brand" />}
+      {last.isAnswer && <Mark className="mr-1 inline-block align-text-bottom text-brand" />}
       {last.text ||
         (last.image && (
           <span className="inline-flex items-center gap-1">
@@ -45,11 +44,7 @@ interface RowProps {
 
 function ChatRow({ chat, selected, onSelect }: RowProps) {
   const { t } = useTranslation();
-  const seen = useSeen();
-  // a chat never opened here: how many messages are waiting is read from the chat itself
-  const unknown = seen[chat.id] === undefined && isWaiting(chat);
-  const streak = useUnansweredStreakQuery(chat.id, chat.messagesCount, unknown);
-  const unread = unreadCount(chat, seen, streak.data);
+  const unread = chat.unreadCount;
 
   return (
     <li>
@@ -81,8 +76,7 @@ function ChatRow({ chat, selected, onSelect }: RowProps) {
               <Preview chat={chat} />
             </span>
             {unread > 0 && (
-              // the blue number of Telegram: the customer's messages not opened yet;
-              // it goes away once the chat has been opened
+              // the blue number of Telegram: the customer's messages no operator has read
               <span
                 title={t("chats.unread", { count: unread })}
                 className="min-w-5 shrink-0 rounded-full bg-brand px-1.5 text-center text-xs leading-5 font-bold text-white tabular-nums"

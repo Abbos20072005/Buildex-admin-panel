@@ -21,6 +21,8 @@ interface MessageDto {
   message?: string | null;
   image?: string | null;
   is_answer: boolean;
+  is_read?: boolean;
+  read_at?: string | null;
   created_at: string;
   updated_at?: string;
 }
@@ -29,6 +31,7 @@ interface ChatDto {
   customer: CustomerDto | null;
   last_message: MessageDto | null;
   messages_count: number;
+  unread_count?: number;
   created_at: string;
   updated_at: string;
 }
@@ -42,6 +45,8 @@ const message = (dto: MessageDto): ChatMessage => ({
   text: dto.message ?? "",
   image: dto.image || null,
   isAnswer: dto.is_answer,
+  isRead: dto.is_read ?? false,
+  readAt: dto.read_at ?? null,
   createdAt: dto.created_at,
   updatedAt: dto.updated_at ?? dto.created_at,
 });
@@ -50,17 +55,24 @@ const chat = (dto: ChatDto): Chat => ({
   id: dto.id,
   customer: customer(dto.customer),
   lastMessage: dto.last_message
-    ? (({ id, text, image, isAnswer, createdAt }) => ({ id, text, image, isAnswer, createdAt }))(
-        message(dto.last_message),
-      )
+    ? (({ id, text, image, isAnswer, isRead, createdAt }) => ({
+        id,
+        text,
+        image,
+        isAnswer,
+        isRead,
+        createdAt,
+      }))(message(dto.last_message))
     : null,
   messagesCount: dto.messages_count,
+  unreadCount: dto.unread_count ?? 0,
   createdAt: dto.created_at,
   updatedAt: dto.updated_at,
 });
 
 /** The tab of the list as the API's filters. */
 const filterToQuery = (filter: ChatListParams["filter"]) => ({
+  has_unread: filter === "unread" ? true : undefined,
   unanswered: filter === "unanswered" ? true : undefined,
   is_guest: filter === "guests" ? true : undefined,
 });
@@ -83,7 +95,10 @@ export const chatsApi = {
 
   /** GET /admin/chats/stats/ — the cards; takes the same filters as the list */
   async stats(): Promise<ChatStats> {
-    return api.get<ChatStats>("/chats/stats/");
+    const { unread_messages, ...stats } = await api.get<
+      Omit<ChatStats, "unreadMessages"> & { unread_messages: number }
+    >("/chats/stats/");
+    return { ...stats, unreadMessages: unread_messages };
   },
 
   /** GET /admin/chats/{id}/ */
@@ -111,18 +126,9 @@ export const chatsApi = {
     return data.results.map(message).reverse();
   },
 
-  /**
-   * How many of the newest messages in a row are the customer's (nobody has answered them yet):
-   * the "new messages" number of a chat that was never opened in this browser.
-   */
-  async unansweredStreak(chatId: number): Promise<number> {
-    const data = await api.get<Paginated<MessageDto>>("/messages/", {
-      chat: chatId,
-      ordering: "-created_at",
-      page_size: 50,
-    });
-    const answered = data.results.findIndex((item) => item.is_answer);
-    return answered === -1 ? data.results.length : answered;
+  /** POST /admin/chats/{id}/read/ — the customer's messages up to `lastId` become read */
+  async markRead(chatId: number, lastId: number): Promise<void> {
+    await api.post(`/chats/${chatId}/read/`, { last_id: lastId });
   },
 
   /** POST /admin/messages/ — always an operator's answer; a text, a picture, or both */

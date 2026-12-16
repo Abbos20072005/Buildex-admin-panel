@@ -17,7 +17,7 @@ import { clsx } from "@/shared/lib/clsx";
 import { formatNumber } from "@/shared/lib/format";
 import { useDebouncedValue } from "@/shared/lib/useDebouncedValue";
 
-const FILTERS: ChatFilter[] = ["all", "unanswered", "guests"];
+const FILTERS: ChatFilter[] = ["all", "unread", "unanswered", "guests"];
 
 const isFilter = (value: string | null): value is ChatFilter =>
   FILTERS.includes(value as ChatFilter);
@@ -59,6 +59,7 @@ export function ChatsPage() {
 
   const counts: Record<ChatFilter, number | undefined> = {
     all: stats.data?.total,
+    unread: stats.data?.unread,
     unanswered: stats.data?.unanswered,
     guests: stats.data?.guests,
   };

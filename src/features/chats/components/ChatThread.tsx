@@ -5,9 +5,8 @@ import { useTranslation } from "react-i18next";
 import { getErrorMessage } from "@/shared/api";
 import { formatPhone } from "@/shared/lib/format";
 import { InitialsAvatar } from "@/shared/ui";
-import { useChatMessagesQuery, useRemoveChat, useReply } from "../hooks/queries";
+import { useChatMessagesQuery, useMarkRead, useRemoveChat, useReply } from "../hooks/queries";
 import { chatTitle, dayLabel } from "../lib/display";
-import { markSeen, useSeen } from "../lib/seen";
 import type { Chat } from "../model/types";
 import { Composer } from "./Composer";
 import { MessageBubble } from "./MessageBubble";
@@ -43,13 +42,19 @@ export function ChatThread({ chat, onBack, onDeleted }: Props) {
   const [showDown, setShowDown] = useState(false);
   const lastId = messages.at(-1)?.id;
 
-  // how many messages this browser had seen before opening the chat: the "new messages" line
-  const seen = useSeen();
-  const [seenAtOpen] = useState(() => seen[chat.id]);
-  const total = Math.max(messages.length, chat.messagesCount);
+  // opening the chat (and every new message while it is open) marks the customer's ones read
+  const unreadId = messages.findLast((item) => !item.isAnswer && !item.isRead)?.id;
+  const { mutate: markRead } = useMarkRead();
   useEffect(() => {
-    if (query.data) markSeen(chat.id, total);
-  }, [chat.id, total, query.data]);
+    if (unreadId !== undefined && lastId !== undefined) markRead({ chatId: chat.id, lastId });
+  }, [chat.id, unreadId, lastId, markRead]);
+
+  // the "new messages" line stands where the unread ones began when the chat was opened
+  const [dividerId, setDividerId] = useState<number | null>();
+  if (dividerId === undefined && query.data) {
+    setDividerId(query.data.find((item) => !item.isAnswer && !item.isRead)?.id ?? null);
+  }
+  const total = Math.max(messages.length, chat.messagesCount);
 
   const scrollDown = (behavior: ScrollBehavior = "auto") => {
     const node = scroller.current;
@@ -99,14 +104,6 @@ export function ChatThread({ chat, onBack, onDeleted }: Props) {
       },
       onError: (error) => message.error(getErrorMessage(error)),
     });
-
-  // index of the first message that was not seen before (only the customer's count)
-  const firstUnseen =
-    seenAtOpen === undefined ? -1 : seenAtOpen - Math.max(0, chat.messagesCount - messages.length);
-  const dividerAt =
-    firstUnseen >= 0 && firstUnseen < messages.length && !messages[firstUnseen].isAnswer
-      ? firstUnseen
-      : -1;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -178,7 +175,7 @@ export function ChatThread({ chat, onBack, onDeleted }: Props) {
                         </span>
                       </div>
                     )}
-                    {index === dividerAt && (
+                    {item.id === dividerId && (
                       <div className="my-3 flex items-center gap-3 text-xs font-semibold text-brand">
                         <span className="h-px flex-1 bg-brand/30" />
                         {t("chats.newMessages")}

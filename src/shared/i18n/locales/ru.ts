@@ -537,11 +537,13 @@ export const ru: Translation = {
     retry: "Отправить снова",
     unread: "Непрочитанных сообщений: {{count}}",
     status: {
+      read: "Прочитано",
+      readAt: "Прочитано: {{time}}",
       sending: "Отправляется…",
       sent: "Отправлено",
       failed: "Не удалось отправить",
     },
-    tabs: { all: "Все", unanswered: "Без ответа", guests: "Гости" },
+    tabs: { all: "Все", unread: "Непрочитанные", unanswered: "Без ответа", guests: "Гости" },
     thread: {
       count: "Сообщений: {{count}}",
       empty: "Сообщений пока нет",

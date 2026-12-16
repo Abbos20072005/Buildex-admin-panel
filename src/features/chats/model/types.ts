@@ -12,6 +12,10 @@ export interface ChatMessage {
   image: string | null;
   /** true — written by an operator, false — by the customer */
   isAnswer: boolean;
+  /** the other side has seen it: the customer an answer, an operator a question */
+  isRead: boolean;
+  /** null — not read yet, or read before the API kept the time */
+  readAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -19,8 +23,13 @@ export interface ChatMessage {
 export interface Chat {
   id: number;
   customer: ChatCustomer | null;
-  lastMessage: Pick<ChatMessage, "id" | "text" | "image" | "isAnswer" | "createdAt"> | null;
+  lastMessage: Pick<
+    ChatMessage,
+    "id" | "text" | "image" | "isAnswer" | "isRead" | "createdAt"
+  > | null;
   messagesCount: number;
+  /** the customer's messages no operator has read */
+  unreadCount: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -30,10 +39,13 @@ export interface ChatStats {
   /** the last message is the customer's */
   unanswered: number;
   guests: number;
+  /** chats with an unread message of the customer */
+  unread: number;
+  unreadMessages: number;
 }
 
-/** What the list shows: everything, the chats waiting for an answer, or the guests'. */
-export type ChatFilter = "all" | "unanswered" | "guests";
+/** What the list shows: everything, the unread chats, the ones waiting for an answer, or the guests'. */
+export type ChatFilter = "all" | "unread" | "unanswered" | "guests";
 
 export interface ChatListParams {
   filter: ChatFilter;

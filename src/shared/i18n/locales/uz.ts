@@ -535,11 +535,13 @@ export const uz = {
     retry: "Qayta yuborish",
     unread: "{{count}} ta ko‘rilmagan xabar",
     status: {
+      read: "O‘qildi",
+      readAt: "O‘qildi: {{time}}",
       sending: "Yuborilmoqda…",
       sent: "Yuborildi",
       failed: "Yuborib bo‘lmadi",
     },
-    tabs: { all: "Hammasi", unanswered: "Javobsiz", guests: "Mehmon" },
+    tabs: { all: "Hammasi", unread: "O‘qilmagan", unanswered: "Javobsiz", guests: "Mehmon" },
     thread: {
       count: "{{count}} ta xabar",
       empty: "Hali xabar yo‘q",
