@@ -2,8 +2,8 @@ import { Alert, App, Button, Popconfirm, Skeleton, Tag } from "antd";
 import dayjs from "dayjs";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CustomerPhone } from "@/features/customers";
 import { getErrorMessage } from "@/shared/api";
-import { formatPhone } from "@/shared/lib/format";
 import { InitialsAvatar } from "@/shared/ui";
 import { useChatMessagesQuery, useMarkRead, useRemoveChat, useReply } from "../hooks/queries";
 import { chatTitle, dayLabel } from "../lib/display";
@@ -123,7 +123,9 @@ export function ChatThread({ chat, onBack, onDeleted }: Props) {
           </div>
           <div className="text-xs text-slate-500">
             {chat.customer?.phone && (
-              <span className="font-mono">{formatPhone(chat.customer.phone)} · </span>
+              <span className="font-mono">
+                <CustomerPhone id={chat.customer.id} phone={chat.customer.phone} /> ·{" "}
+              </span>
             )}
             {t("chats.thread.count", { count: total })}
           </div>

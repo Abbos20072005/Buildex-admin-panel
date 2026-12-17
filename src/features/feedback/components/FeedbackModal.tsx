@@ -1,9 +1,10 @@
+import { CustomerPhone } from "@/features/customers";
 import { TrashIcon } from "@/shared/icons";
 import { App, Button, Image, Modal, Popconfirm, Skeleton, Switch, Tag } from "antd";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { getErrorMessage } from "@/shared/api";
-import { formatDateTime, formatPhone } from "@/shared/lib/format";
+import { formatDateTime } from "@/shared/lib/format";
 import { InitialsAvatar } from "@/shared/ui";
 import {
   useFeedbackQuery,
@@ -129,7 +130,9 @@ export function FeedbackModal({ item: row, onClose }: Props) {
             </div>
             <div className="text-xs text-slate-500">
               {item.customer?.phone && (
-                <span className="font-mono">{formatPhone(item.customer.phone)} · </span>
+                <span className="font-mono">
+                  <CustomerPhone id={item.customer.id} phone={item.customer.phone} /> ·{" "}
+                </span>
               )}
               {formatDateTime(item.createdAt)}
             </div>

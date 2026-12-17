@@ -2,8 +2,8 @@ import { App, Modal, Select } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCustomersQuery } from "@/features/customers";
+import { CustomerPhone } from "@/features/customers";
 import { ApiError, getErrorMessage } from "@/shared/api";
-import { formatPhone } from "@/shared/lib/format";
 import { useDebouncedValue } from "@/shared/lib/useDebouncedValue";
 import { useCreateChat } from "../hooks/queries";
 
@@ -64,7 +64,11 @@ export function NewChatModal({ onClose, onCreated }: Props) {
         notFoundContent={t("common.noData")}
         options={(found.data?.items ?? []).map((customer) => ({
           value: customer.id,
-          label: `${customer.fullName || "—"} · ${formatPhone(customer.phone)}`,
+          label: (
+            <>
+              {customer.fullName || "—"} · <CustomerPhone id={customer.id} phone={customer.phone} />
+            </>
+          ),
         }))}
       />
     </Modal>

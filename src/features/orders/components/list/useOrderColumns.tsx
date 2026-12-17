@@ -1,13 +1,8 @@
 import { Tag, type TableColumnsType } from "antd";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  formatDate,
-  formatNumber,
-  formatOrderId,
-  formatPhone,
-  formatTime,
-} from "@/shared/lib/format";
+import { formatDate, formatNumber, formatOrderId, formatTime } from "@/shared/lib/format";
+import { CustomerPhone } from "@/features/customers";
 import type { Order, OrderSort } from "../../model/types";
 import { OrderStatusTag, PayStatusTag } from "../OrderTags";
 
@@ -50,7 +45,7 @@ export function useOrderColumns(sort: OrderSort): TableColumnsType<Order> {
           <div className="max-w-64 leading-tight">
             <div className="truncate font-medium">{order.customer.name}</div>
             <div className="font-mono text-xs text-slate-500">
-              {formatPhone(order.customer.phone)}
+              <CustomerPhone id={order.customer.id} phone={order.customer.phone} />
             </div>
           </div>
         ),

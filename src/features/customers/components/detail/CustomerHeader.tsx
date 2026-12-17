@@ -2,6 +2,7 @@ import { App, Button, Dropdown, Tag } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { CustomerPhone } from "../CustomerPhone";
 import { getErrorMessage } from "@/shared/api";
 import { ChevronLeftIcon, MoreIcon } from "@/shared/icons";
 import { formatDate, formatNumber } from "@/shared/lib/format";
@@ -56,7 +57,7 @@ export function CustomerHeader({ customer }: { customer: Customer }) {
             </div>
             <div className="flex items-center gap-3">
               <h1 className="m-0 text-2xl font-bold tracking-tight">
-                {customer.fullName || customer.phone}
+                {customer.fullName || <CustomerPhone id={customer.id} phone={customer.phone} />}
               </h1>
               <CustomerStateTag item={customer} />
               {customer.role === "prorab" && (

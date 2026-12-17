@@ -1,13 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { OrderStatusTag, PayStatusTag, type Order } from "@/features/orders";
-import {
-  formatDate,
-  formatNumber,
-  formatOrderId,
-  formatTime,
-  formatPhone,
-} from "@/shared/lib/format";
+import { formatDate, formatNumber, formatOrderId, formatTime } from "@/shared/lib/format";
+import { CustomerPhone } from "@/features/customers";
 import { CardLink, WidgetCard } from "@/shared/ui";
 
 /** The ten latest orders; a row opens the orders page. */
@@ -65,7 +60,7 @@ export function RecentOrdersTable({ orders }: { orders: Order[] }) {
                   <td className="px-3 py-3">
                     <div className="font-medium">{order.customer.name}</div>
                     <div className="font-mono text-xs text-slate-400">
-                      {formatPhone(order.customer.phone)}
+                      <CustomerPhone id={order.customer.id} phone={order.customer.phone} />
                     </div>
                   </td>
                   <td className="px-3 py-3">{t(`fulfillment.${order.fulfillment}`)}</td>

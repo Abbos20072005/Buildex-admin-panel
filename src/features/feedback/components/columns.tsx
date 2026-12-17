@@ -1,7 +1,8 @@
+import { CustomerPhone } from "@/features/customers";
 import { StarIcon } from "@/shared/icons";
 import { Tag, type TableColumnsType } from "antd";
 import type { TFunction } from "i18next";
-import { formatDateTime, formatPhone } from "@/shared/lib/format";
+import { formatDateTime } from "@/shared/lib/format";
 import { InitialsAvatar } from "@/shared/ui";
 import { authorTitle } from "../lib/display";
 import type { FeedbackItem, FeedbackKind } from "../model/types";
@@ -35,7 +36,9 @@ export const feedbackColumns = (
         <div className="min-w-0">
           <div className="truncate font-bold">{authorTitle(item.customer, t)}</div>
           {item.customer?.phone && (
-            <div className="font-mono text-xs text-slate-500">{formatPhone(item.customer.phone)}</div>
+            <div className="font-mono text-xs text-slate-500">
+              <CustomerPhone id={item.customer.id} phone={item.customer.phone} />
+            </div>
           )}
         </div>
       </div>

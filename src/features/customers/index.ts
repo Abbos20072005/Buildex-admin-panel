@@ -24,3 +24,4 @@ export {
   type CustomerTab,
 } from "./lib/filters";
 export type { Customer, CustomerFilters, CustomerRole } from "./model/types";
+export { CustomerPhone } from "./components/CustomerPhone";
