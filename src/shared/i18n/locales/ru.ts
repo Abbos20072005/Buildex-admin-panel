@@ -91,6 +91,18 @@ export const ru: Translation = {
     confirmText:
       "Все клиенты с версией старше {{version}} не смогут пользоваться приложением, пока не обновят его.",
   },
+  about: {
+    loadError: "Не удалось загрузить текст страницы",
+    content: "Текст страницы",
+    description: "Текст",
+    meta_title: "Meta title",
+    meta_description: "Meta description",
+    required: "Русский текст обязателен",
+    uzHint: "Если узбекский текст пустой, сайт покажет русский.",
+    seoHint: "Если пусто, сайт покажет свой стандартный заголовок и описание.",
+    view: "Посмотреть на сайте:",
+    updatedAt: "Обновлено: {{date}}",
+  },
   nav: {
     company: "Компания",
     appVersions: "Версии приложения",
@@ -116,6 +128,7 @@ export const ru: Translation = {
     adBlocks: "Карусели",
     homePage: "Главная страница",
     faq: "Вопросы и ответы",
+    about: "О компании",
     pages: "Страницы",
     push: "Push-уведомления",
     media: "Медиабиблиотека",

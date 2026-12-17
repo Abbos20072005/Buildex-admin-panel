@@ -89,6 +89,18 @@ export const uz = {
     confirmText:
       "{{version}} dan eski ilovadagi hamma mijoz yangilamaguncha ilovadan foydalana olmaydi.",
   },
+  about: {
+    loadError: "Sahifa matnini yuklab bo'lmadi",
+    content: "Sahifa matni",
+    description: "Matn",
+    meta_title: "Meta sarlavha (title)",
+    meta_description: "Meta tavsif (description)",
+    required: "Ruscha matn majburiy",
+    uzHint: "O'zbekcha matn bo'sh bo'lsa, saytda ruschasi chiqadi.",
+    seoHint: "Bo'sh bo'lsa, sayt o'zining standart sarlavha va tavsifini ko'rsatadi.",
+    view: "Saytda ko'rish:",
+    updatedAt: "Yangilandi: {{date}}",
+  },
   nav: {
     company: "Kompaniya",
     appVersions: "Ilova versiyalari",
@@ -114,6 +126,7 @@ export const uz = {
     adBlocks: "Karusellar",
     homePage: "Bosh sahifa",
     faq: "Savol-javoblar",
+    about: "Kompaniya haqida",
     pages: "Sahifalar",
     push: "Push xabarnomalar",
     media: "Media kutubxona",

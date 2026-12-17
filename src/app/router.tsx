@@ -94,6 +94,7 @@ const HomePage = lazy(() => import("@/pages/HomePage").then((m) => ({ default: m
 const AppVersionsPage = lazy(() =>
   import("@/pages/AppVersionsPage").then((m) => ({ default: m.AppVersionsPage })),
 );
+const AboutPage = lazy(() => import("@/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
 const CompanyPage = lazy(() =>
   import("@/pages/CompanyPage").then((m) => ({ default: m.CompanyPage })),
 );
@@ -113,6 +114,7 @@ const PAGES: Record<string, ReactNode> = {
   "/content/banners": <BannersPage />,
   "/content/news": <PublicationsPage />,
   "/content/ad-blocks": <AdBlocksPage />,
+  "/content/about": <AboutPage />,
   "/content/faq": <FaqPage />,
   "/content/push": <PushPage />,
   "/content/home": <HomePage />,
