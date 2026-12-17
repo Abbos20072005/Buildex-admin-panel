@@ -1,10 +1,9 @@
 import { App } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import {
   BulkActionsBar,
-  OrderModal,
   OrdersFilterPanel,
   OrdersTable,
   OrdersToolbar,
@@ -31,17 +30,10 @@ export function OrdersPage() {
 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  // the opened order lives in the address (?order=351): links from the dashboard open it directly
-  const [params, setParams] = useSearchParams();
-  const orderParam = Number(params.get("order"));
-  const openOrderId = Number.isInteger(orderParam) && orderParam > 0 ? orderParam : null;
-  const setOpenOrderId = (id: number | null) =>
-    setParams((current) => {
-      const next = new URLSearchParams(current);
-      if (id === null) next.delete("order");
-      else next.set("order", String(id));
-      return next;
-    });
+  const navigate = useNavigate();
+  // old links (?order=351) lead to the page of the order
+  const [params] = useSearchParams();
+  const oldLink = params.get("order");
 
   const changeSelectedStatus = (status: OrderStatus) =>
     bulkUpdate.mutate(
@@ -54,6 +46,8 @@ export function OrdersPage() {
         },
       },
     );
+
+  if (oldLink) return <Navigate to={`/orders/${oldLink}`} replace />;
 
   return (
     <>
@@ -105,7 +99,7 @@ export function OrdersPage() {
           onSelect={setSelectedIds}
           onPageChange={state.setPage}
           onSortChange={state.setSort}
-          onOpen={setOpenOrderId}
+          onOpen={(id) => navigate(`/orders/${id}`)}
         />
       </div>
 
@@ -114,8 +108,6 @@ export function OrdersPage() {
           {t("orders.toast.loadError")}: {orders.error.message}
         </p>
       )}
-
-      <OrderModal orderId={openOrderId} onClose={() => setOpenOrderId(null)} />
     </>
   );
 }

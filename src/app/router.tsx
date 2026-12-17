@@ -103,6 +103,8 @@ const ComingSoonPage = lazy(() =>
 );
 
 /** Routes that already have a real page; every other sidebar item shows "coming soon". */
+const OrderPage = lazy(() => import("@/pages/OrderPage").then((m) => ({ default: m.OrderPage })));
+
 const PAGES: Record<string, ReactNode> = {
   "/dashboard": <DashboardPage />,
   "/content/banners": <BannersPage />,
@@ -171,6 +173,7 @@ export function AppRouter() {
               element={PAGES[leaf.path] ?? <ComingSoonPage titleKey={leaf.label} />}
             />
           ))}
+          <Route path="/orders/:id" element={<OrderPage />} />
           <Route path="/customers/:id" element={<CustomerPage />} />
           <Route path="/products/new" element={<ProductCreatePage />} />
           <Route path="/products/:id" element={<ProductPage />} />

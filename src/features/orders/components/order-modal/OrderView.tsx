@@ -1,8 +1,7 @@
-import { Alert, App, Card, Modal, Skeleton } from "antd";
+import { Alert, App, Card, Skeleton } from "antd";
 import { useTranslation } from "react-i18next";
 import { IkpuHistoryList } from "@/features/products";
 import { getErrorMessage } from "@/shared/api";
-import { modalStyles } from "@/theme";
 import { useOrderQuery, useUpdateOrder } from "../../hooks/queries";
 import { itemsWithoutIkpu, missingIkpuOfError } from "../../lib/ikpu";
 import type { OrderPatch } from "../../model/types";
@@ -16,13 +15,12 @@ import { OrderProgressCard } from "./OrderProgressCard";
 import { PaymentCard } from "./PaymentCard";
 
 interface Props {
-  orderId: number | null;
-  onClose: () => void;
+  orderId: number;
 }
 
 function LoadingState() {
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
       <Card>
         <Skeleton active paragraph={{ rows: 6 }} />
       </Card>
@@ -34,7 +32,7 @@ function LoadingState() {
 }
 
 /** Full order view: items, status flow, customer, fulfillment and payment. */
-export function OrderModal({ orderId, onClose }: Props) {
+export function OrderView({ orderId }: Props) {
   const { t } = useTranslation();
   const { message, modal } = App.useApp();
   const { data: order, isPending, error } = useOrderQuery(orderId);
@@ -56,8 +54,6 @@ export function OrderModal({ orderId, onClose }: Props) {
     });
 
   const handleUpdate = (patch: OrderPatch) => {
-    if (orderId === null) return;
-
     // An order is not confirmed while a line has no IKPU code: the receipt needs it (BLD-542)
     const missing = order ? itemsWithoutIkpu(order) : [];
     if (order?.status === "new" && patch.status && patch.status !== "cancelled" && missing.length) {
@@ -82,25 +78,10 @@ export function OrderModal({ orderId, onClose }: Props) {
   const saving = updateOrder.isPending;
 
   return (
-    <Modal
-      open={orderId !== null}
-      onCancel={onClose}
-      footer={null}
-      width={{ xs: "100%", lg: 1200 }}
-      style={{ top: 24, paddingBottom: 24 }}
-      destroyOnHidden
-      title={
-        orderId !== null && (
-          <OrderModalHeader
-            orderId={orderId}
-            order={order}
-            saving={saving}
-            onUpdate={handleUpdate}
-          />
-        )
-      }
-      styles={modalStyles}
-    >
+    <>
+      <div className="mb-4">
+        <OrderModalHeader orderId={orderId} order={order} saving={saving} onUpdate={handleUpdate} />
+      </div>
       {error ? (
         <Alert
           type="error"
@@ -111,10 +92,14 @@ export function OrderModal({ orderId, onClose }: Props) {
       ) : isPending || !order ? (
         <LoadingState />
       ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+          {/* the status first, on the full width: it is what the manager comes here to change */}
+          <div className="min-w-0 xl:col-span-2">
+            <OrderProgressCard order={order} saving={saving} onUpdate={handleUpdate} />
+          </div>
           <div className="flex min-w-0 flex-col gap-4">
             <OrderItemsCard order={order} />
-            <OrderProgressCard order={order} saving={saving} onUpdate={handleUpdate} />
+            <CommentsCard order={order} />
             {order.items.some((item) => item.ikpuCode !== undefined) && (
               <Card title={t("orders.modal.ikpuHistory")}>
                 <IkpuHistoryList order={order.id} />
@@ -126,10 +111,9 @@ export function OrderModal({ orderId, onClose }: Props) {
             <FulfillmentCard order={order} />
             <PaymentCard order={order} />
             <ManagerCard order={order} saving={saving} onUpdate={handleUpdate} />
-            <CommentsCard order={order} />
           </div>
         </div>
       )}
-    </Modal>
+    </>
   );
 }

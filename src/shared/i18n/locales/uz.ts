@@ -2017,6 +2017,7 @@ export const uz = {
       loadError: "Buyurtmalarni yuklab bo‘lmadi",
     },
     modal: {
+      back: "Buyurtmalarga qaytish",
       order: "Buyurtma",
       created: "Yaratildi",
       updated: "Yangilandi",

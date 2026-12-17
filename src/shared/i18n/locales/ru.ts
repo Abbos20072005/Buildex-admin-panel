@@ -2012,6 +2012,7 @@ export const ru: Translation = {
       loadError: "Не удалось загрузить заказы",
     },
     modal: {
+      back: "Назад к заказам",
       order: "Заказ",
       created: "Создан",
       updated: "Обновлён",

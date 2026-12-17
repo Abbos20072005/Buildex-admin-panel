@@ -103,7 +103,7 @@ export function OrderItemsCard({ order }: { order: OrderDetail }) {
         dataSource={order.items}
         pagination={false}
         rowClassName={(item) => (item.ikpuCode === "" ? "bg-red-50" : "")}
-        scroll={{ x: 750 }}
+        scroll={{ x: 640 }}
         locale={{ emptyText: t("orders.modal.noItems") }}
       />
 

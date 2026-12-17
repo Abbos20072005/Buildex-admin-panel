@@ -1,4 +1,4 @@
-import { Alert, Card, Form, Select, Steps } from "antd";
+import { Alert, Card, Select, Steps } from "antd";
 import { useTranslation } from "react-i18next";
 import { formatDateTime } from "@/shared/lib/format";
 import { orderFlow, statusesFor } from "../../model/constants";
@@ -16,7 +16,22 @@ export function OrderProgressCard({ order, saving, onUpdate }: Props) {
   const current = flow.indexOf(order.status);
 
   return (
-    <Card title={t("orders.modal.progress")}>
+    <Card
+      title={t("orders.modal.progress")}
+      extra={
+        <Select<OrderStatus>
+          className="w-44"
+          aria-label={t("orders.modal.changeStatus")}
+          value={order.status}
+          disabled={saving}
+          options={statusesFor(order.fulfillment).map((status) => ({
+            value: status,
+            label: t(`status.${status}`),
+          }))}
+          onChange={(status) => onUpdate({ status })}
+        />
+      }
+    >
       {order.status === "cancelled" ? (
         <Alert
           type="error"
@@ -25,7 +40,6 @@ export function OrderProgressCard({ order, saving, onUpdate }: Props) {
         />
       ) : (
         <Steps
-          orientation="vertical"
           size="small"
           current={current}
           items={flow.map((status, index) => ({
@@ -39,20 +53,6 @@ export function OrderProgressCard({ order, saving, onUpdate }: Props) {
           }))}
         />
       )}
-
-      <Form layout="vertical" className="mt-4">
-        <Form.Item label={t("orders.modal.changeStatus")} className="mb-0">
-          <Select<OrderStatus>
-            value={order.status}
-            disabled={saving}
-            options={statusesFor(order.fulfillment).map((status) => ({
-              value: status,
-              label: t(`status.${status}`),
-            }))}
-            onChange={(status) => onUpdate({ status })}
-          />
-        </Form.Item>
-      </Form>
     </Card>
   );
 }

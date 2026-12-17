@@ -54,7 +54,7 @@ export function RecentOrdersTable({ orders }: { orders: Order[] }) {
               {orders.map((order) => (
                 <tr
                   key={order.id}
-                  onClick={() => navigate(`/orders?order=${order.id}`)}
+                  onClick={() => navigate(`/orders/${order.id}`)}
                   className="cursor-pointer border-t border-slate-100 align-middle hover:bg-slate-50"
                 >
                   <td className="py-3 pr-3 pl-5 font-bold text-brand">{formatOrderId(order.id)}</td>
