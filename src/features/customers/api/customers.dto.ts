@@ -84,6 +84,10 @@ export interface RoleHistoryDto {
   new_value: CustomerRole;
   changed_by?: { id: number; username?: string; full_name?: string | null } | null;
   reason?: string | null;
+  /** the customer changed the role themselves (site or app) */
+  by_customer?: boolean;
+  /** `site` / `ios` / `android` / `admin` */
+  channel?: string | null;
   created_at: string;
 }
 

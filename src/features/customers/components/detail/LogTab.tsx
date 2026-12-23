@@ -42,30 +42,34 @@ export function LogTab({ customerId }: { customerId: number }) {
   if (!activity.data || !history.data) return <Skeleton active paragraph={{ rows: 3 }} />;
 
   const channelOf = (channel: string | null) => (channel ? t(`customers.channel.${channel}`) : "");
-  const journal: Row[] = activity.data.map((item) => ({
-    key: `a${item.id}`,
-    at: item.createdAt,
-    title: item.text,
-    by: [item.actor, channelOf(item.channel)].filter(Boolean).join(" · "),
-    tone: TONES[item.kind] ?? "bg-slate-300",
-  }));
-
-  // the earliest journal line: older role changes are not in the journal
-  const journalStart = journal.at(-1)?.at;
-  const older: Row[] = history.data
-    .filter((entry) => !journalStart || dayjs(entry.createdAt).isBefore(journalStart))
-    .map((entry) => ({
-      key: `r${entry.id}`,
-      at: entry.createdAt,
-      title: t("customers.log.roleChanged", {
-        from: t(`role.${entry.oldRole}`),
-        to: t(`role.${entry.newRole}`),
-      }),
-      detail: entry.reason ? t("customers.log.reason", { reason: entry.reason }) : undefined,
-      by: entry.changedBy,
-      tone: "bg-slate-300",
+  // role changes come from role-history (who, channel, reason): the journal lines of them are left out
+  const journal: Row[] = activity.data
+    .filter((item) => item.kind !== "role_changed")
+    .map((item) => ({
+      key: `a${item.id}`,
+      at: item.createdAt,
+      title: item.text,
+      by: [item.actor, channelOf(item.channel)].filter(Boolean).join(" · "),
+      tone: TONES[item.kind] ?? "bg-slate-300",
     }));
-  const rows = [...journal, ...older];
+
+  const roles: Row[] = history.data.map((entry) => ({
+    key: `r${entry.id}`,
+    at: entry.createdAt,
+    title: t("customers.log.roleChanged", {
+      from: t(`role.${entry.oldRole}`),
+      to: t(`role.${entry.newRole}`),
+    }),
+    detail: entry.reason ? t("customers.log.reason", { reason: entry.reason }) : undefined,
+    by: [
+      entry.byCustomer ? t("customers.log.byCustomer") : entry.changedBy,
+      channelOf(entry.channel),
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    tone: "bg-slate-300",
+  }));
+  const rows = [...journal, ...roles].sort((a, b) => dayjs(b.at).valueOf() - dayjs(a.at).valueOf());
 
   return (
     <>

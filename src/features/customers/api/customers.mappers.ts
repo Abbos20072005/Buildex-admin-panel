@@ -84,6 +84,8 @@ export const mapRoleHistory = (dto: RoleHistoryDto): RoleHistoryEntry => ({
   id: dto.id,
   oldRole: dto.old_value,
   newRole: dto.new_value,
+  byCustomer: dto.by_customer ?? false,
+  channel: dto.channel === "admin" ? "admin" : channelOf(dto.channel),
   changedBy: dto.changed_by?.full_name?.trim() || dto.changed_by?.username || "—",
   reason: dto.reason ?? "",
   createdAt: dto.created_at,

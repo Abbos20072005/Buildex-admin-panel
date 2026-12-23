@@ -1437,6 +1437,7 @@ export const uz = {
       empty: "Yozuvlar yo‘q",
       roleChanged: "Rol o‘zgardi: {{from}} → {{to}}",
       reason: "Sabab: {{reason}}",
+      byCustomer: "Mijozning o‘zi",
     },
   },
   push: {

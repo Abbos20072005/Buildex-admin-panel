@@ -148,6 +148,9 @@ export interface RoleHistoryEntry {
   id: number;
   oldRole: CustomerRole;
   newRole: CustomerRole;
+  /** the customer did it themselves */
+  byCustomer: boolean;
+  channel: RegistrationChannel | "admin" | null;
   changedBy: string;
   reason: string;
   createdAt: string;

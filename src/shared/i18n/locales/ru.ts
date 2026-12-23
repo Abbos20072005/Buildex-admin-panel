@@ -1434,6 +1434,7 @@ export const ru: Translation = {
       empty: "Записей нет",
       roleChanged: "Роль изменена: {{from}} → {{to}}",
       reason: "Причина: {{reason}}",
+      byCustomer: "Сам клиент",
     },
   },
   push: {
