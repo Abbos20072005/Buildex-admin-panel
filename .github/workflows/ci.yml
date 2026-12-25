@@ -1,0 +1,102 @@
+# Check, build the Docker image and deploy it to the new servers (BLD-763).
+#   pull request     -> secret scan + image build
+#   push to develop  -> the image goes to staging by itself
+#   push to main     -> the image is built; production only by "Run workflow" with `deploy` checked
+# Rollback: "Run workflow" with `deploy` checked and the old image tag in `tag`.
+#
+# Variables: STAGING_API_URL, PROD_API_URL, STAGING_SSH, PROD_SSH (user@host),
+# SSH_KNOWN_HOSTS. Secrets: SSH_KEY, YANDEX_MAPS_KEY. No STAGING_SSH/PROD_SSH = no deploy.
+# Server: /srv/buildex/docker-compose.yml with `image: ghcr.io/<repo>:${ADMIN_TAG}` in the service
+# `admin`, and `docker login ghcr.io` done once.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Production'ga chiqarish
+        type: boolean
+        default: false
+      tag:
+        description: Qaytarish uchun eski image tag (bo'sh bo'lsa hozirgi kod)
+        default: ''
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+
+jobs:
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 dir /repo --redact --no-banner
+
+  image:
+    needs: secrets-scan
+    if: ${{ !inputs.tag }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          VITE_API_URL: ${{ github.ref == 'refs/heads/main' && vars.PROD_API_URL || vars.STAGING_API_URL }}
+          VITE_YANDEX_MAPS_KEY: ${{ secrets.YANDEX_MAPS_KEY }}
+        run: |
+          [ -n "$VITE_API_URL" ] || { echo "::error::$TARGET API URL variable is empty"; exit 1; }
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$TARGET-$GITHUB_SHA" >> "$GITHUB_ENV"
+          docker build -t "ghcr.io/${GITHUB_REPOSITORY,,}:$TARGET-$GITHUB_SHA" \
+            --build-arg VITE_API_URL --build-arg VITE_YANDEX_MAPS_KEY .
+      - name: Push
+        if: github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+
+  deploy:
+    needs: [secrets-scan, image]
+    if: >-
+      !cancelled() && !failure() &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/develop' && vars.STAGING_SSH != '') ||
+       (github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main' && vars.PROD_SSH != ''))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy, roll back if the health check fails
+        env:
+          HOST: ${{ github.ref == 'refs/heads/main' && vars.PROD_SSH || vars.STAGING_SSH }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+          OLD_TAG: ${{ inputs.tag }}
+        run: |
+          TAG=${OLD_TAG:-$TARGET-$GITHUB_SHA}
+          [[ $TAG =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::bad tag"; exit 1; }
+          install -m 600 /dev/null key
+          printf '%s\n' "$SSH_KEY" > key
+          printf '%s\n' "$KNOWN_HOSTS" > known_hosts
+          ssh -i key -o UserKnownHostsFile=known_hosts "$HOST" bash -s -- "$TAG" <<'REMOTE'
+          set -euo pipefail
+          cd /srv/buildex
+          prev=$(sed -n 's/^ADMIN_TAG=//p' .env)
+          run() {
+            sed -i '/^ADMIN_TAG=/d' .env && echo "ADMIN_TAG=$1" >> .env &&
+              docker compose pull -q admin && docker compose up -d --wait --wait-timeout 120 admin
+          }
+          if run "$1"; then exit 0; fi
+          echo "health check failed, rolling back to $prev"
+          if [ -n "$prev" ]; then run "$prev"; fi
+          exit 1
+          REMOTE

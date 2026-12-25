@@ -1,4 +1,4 @@
-# admin.buildex.uz (Buildex-admin-panel) — main ga push -> dommaster serverga yoyish.
+# admin.buildex.uz (Buildex-admin-panel) — qo'lda "Run workflow" (main) -> dommaster serverga yoyish.
 # Repoda: .github/workflows/deploy.yml
 #
 # Runner: dommaster serverda `dommaster-admin-panel` (~/runners/admin-panel), User=dommaster.
@@ -10,8 +10,6 @@
 name: Deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
