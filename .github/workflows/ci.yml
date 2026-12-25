@@ -38,7 +38,7 @@ jobs:
   secrets-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 dir /repo --redact --no-banner
 
   image:
@@ -49,10 +49,10 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         env:
-          VITE_API_URL: ${{ github.ref == 'refs/heads/main' && vars.PROD_API_URL || vars.STAGING_API_URL }}
+          VITE_API_URL: ${{ github.ref == 'refs/heads/main' && (vars.PROD_API_URL || 'https://api.buildex.uz') || vars.STAGING_API_URL || github.event_name == 'pull_request' && 'https://api.buildex.uz' || '' }}
           VITE_YANDEX_MAPS_KEY: ${{ secrets.YANDEX_MAPS_KEY }}
         run: |
           [ -n "$VITE_API_URL" ] || { echo "::error::$TARGET API URL variable is empty"; exit 1; }
