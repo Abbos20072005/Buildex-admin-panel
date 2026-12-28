@@ -83,6 +83,7 @@ export const countFilters = (filters: CustomerFilters): number => {
     [rest.hasReturns !== undefined, true],
     [rest.hasOrders !== undefined, true],
     [rest.role !== undefined, true],
+    [!!rest.profession?.length, true],
   ];
   return pairs.filter(([on]) => on).length;
 };
@@ -99,6 +100,7 @@ export type ChipKey =
   | "returns"
   | "hasOrders"
   | "role"
+  | "profession"
   | "search";
 
 export const clearChip = (filters: CustomerFilters, key: ChipKey): CustomerFilters => {
@@ -114,6 +116,7 @@ export const clearChip = (filters: CustomerFilters, key: ChipKey): CustomerFilte
   if (key === "returns") drop("hasReturns");
   if (key === "hasOrders") drop("hasOrders");
   if (key === "role") drop("role");
+  if (key === "profession") drop("profession");
   if (key === "search") drop("search");
   return next;
 };

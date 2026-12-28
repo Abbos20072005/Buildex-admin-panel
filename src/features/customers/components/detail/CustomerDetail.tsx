@@ -15,6 +15,7 @@ import { CustomerKpis } from "./CustomerKpis";
 import { LogTab } from "./LogTab";
 import { NotesCard } from "./NotesCard";
 import { OrdersTab } from "./OrdersTab";
+import { ProfessionCard } from "./ProfessionCard";
 import { ProfileCard } from "./ProfileCard";
 import { RecentOrdersCard } from "./RecentOrdersCard";
 import { RequestsTab } from "./RequestsTab";
@@ -71,6 +72,7 @@ export function CustomerDetail({ id }: { id: number }) {
                 </div>
                 <div className="flex flex-col gap-5">
                   <SegmentCard customer={customer} />
+                  <ProfessionCard customer={customer} />
                   <NotesCard customerId={customer.id} />
                   <RecentOrdersCard
                     orders={recent.data?.items}

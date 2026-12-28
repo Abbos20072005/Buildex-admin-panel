@@ -5,7 +5,8 @@ export type PushStatus = "published" | "scheduled" | "draft";
 export type PushTab = "campaigns" | "drafts";
 
 /** Who gets the notification. Locked once the push has gone out. */
-export type PushSegment = "all" | "pro" | "tashkent" | "buyers_30d" | "abandoned_cart";
+export type PushSegment =
+  "all" | "pro" | "tashkent" | "buyers_30d" | "abandoned_cart" | "profession";
 
 /** `all` is iOS and Android; an old app version's devices are only reached with `all`. */
 export type PushPlatform = "all" | "ios" | "android";
@@ -47,6 +48,8 @@ export interface Push {
   /** made by the backend from the link; a free text when there is no link type */
   deeplink: string;
   segment: PushSegment;
+  /** only with `segment: "profession"` */
+  professionId: number | null;
   platform: PushPlatform;
   /** YYYY-MM-DDTHH:MM:SS, Tashkent time */
   publishAt: string;
@@ -77,6 +80,7 @@ export interface PushInput {
   deeplink: string;
   /** null — the audience is locked (the push has gone out) and is not sent */
   segment: PushSegment | null;
+  professionId: number | null;
   platform: PushPlatform | null;
   quietHours: boolean;
   /** null — "now" (the field is left out) */
@@ -101,6 +105,8 @@ export interface PushStats {
 
 /** One audience of GET /admin/notifications/audience/ with its size. */
 export interface AudienceSegment {
+  /** set on the rows of the `profession` segment, one row per profession */
+  professionId: number | null;
   segment: PushSegment;
   customers: number;
   devices: number;

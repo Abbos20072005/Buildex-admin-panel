@@ -81,6 +81,12 @@ export const customerColumns = (t: TFunction): TableColumnsType<Customer> => [
     render: (_, item) => channelLabel(item.channel, t),
   },
   {
+    key: "profession",
+    title: t("professions.one"),
+    width: 160,
+    render: (_, item) => item.profession?.name ?? dash,
+  },
+  {
     key: "created",
     title: t("customers.columns.created"),
     width: 150,

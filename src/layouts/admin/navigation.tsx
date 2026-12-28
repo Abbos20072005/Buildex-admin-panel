@@ -80,6 +80,7 @@ export const NAVIGATION: NavItem[] = [
       { path: "/attributes/tags", label: "nav.tags" },
       { path: "/attributes/partner-brands", label: "nav.partnerBrands" },
       { path: "/attributes/models", label: "nav.models" },
+      { path: "/attributes/professions", label: "nav.professions" },
     ],
   },
   {

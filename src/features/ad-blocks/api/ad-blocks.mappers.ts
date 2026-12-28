@@ -31,6 +31,7 @@ export const mapAdBlock = (dto: AdBlockDto): AdBlock => ({
   products: (dto.products ?? []).map(mapProduct),
   productsCount: dto.products_count ?? dto.products?.length ?? 0,
   isVisible: dto.is_visible,
+  professionIds: (dto.professions ?? []).map((item) => item.id),
   createdAt: dto.created_at,
 });
 
@@ -48,4 +49,5 @@ export const inputToDto = (input: AdBlockInput) => ({
   brand: input.brandId,
   products: input.productIds,
   is_visible: input.isVisible,
+  professions: input.professionIds,
 });

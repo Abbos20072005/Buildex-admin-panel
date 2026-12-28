@@ -45,6 +45,11 @@ export interface Consent {
 }
 
 export interface Customer {
+  profession: { id: number; code: string; name: string } | null;
+  professionSource: string | null;
+  professionSetAt: string | null;
+  professionSkips: number;
+  marketingConsent: boolean;
   id: number;
   fullName: string;
   phone: string;
@@ -113,6 +118,8 @@ export interface CustomerStats {
 }
 
 export interface CustomerFilters {
+  /** codes of professions; `none` — not chosen */
+  profession?: string[];
   search?: string;
   role?: CustomerRole;
   verified?: boolean;

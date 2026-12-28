@@ -1,3 +1,4 @@
+import { useProfessionsQuery } from "@/features/professions";
 import { Button, Checkbox, DatePicker, Input, InputNumber, Popover, Select, Tooltip } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import { useState, type ReactNode } from "react";
@@ -119,6 +120,7 @@ function NumberRange({
 /** The advanced filters, the saved views and the "Qo'llash" button. */
 export function CustomerFilterPanel({ value, tab, onApply, onApplyView, onReset }: Props) {
   const { t } = useTranslation();
+  const professions = useProfessionsQuery();
   const saved = useSavedViews();
   const [draft, setDraft] = useState<CustomerFilters>(value);
   const [viewName, setViewName] = useState("");
@@ -194,6 +196,20 @@ export function CustomerFilterPanel({ value, tab, onApply, onApplyView, onReset 
             onChange={(next) =>
               patch({ from: stamp(next?.[0] ?? null), to: stamp(next?.[1] ?? null) })
             }
+          />
+        </Field>
+        <Field label={t("professions.one")}>
+          <Select
+            mode="multiple"
+            allowClear
+            className="w-full"
+            placeholder={t("common.all")}
+            value={draft.profession ?? []}
+            onChange={(next: string[]) => patch({ profession: next.length ? next : undefined })}
+            options={[
+              { value: "none", label: t("professions.notChosen") },
+              ...(professions.data ?? []).map((item) => ({ value: item.code, label: item.name })),
+            ]}
           />
         </Field>
         <Field label={t("customers.filters.role")}>
@@ -309,7 +325,7 @@ export function CustomerFilterPanel({ value, tab, onApply, onApplyView, onReset 
             <Button>{t("customers.filters.saveView")}</Button>
           </Popover>
           <Button
-            className="border-0 bg-slate-900 text-white dark:text-slate-50 hover:bg-slate-700!"
+            className="border-0 bg-slate-900 text-white hover:bg-slate-700! dark:text-slate-50"
             onClick={() => onApply(draft)}
           >
             {t("customers.filters.apply")}

@@ -15,6 +15,7 @@ export interface PageLinkDto {
 }
 
 export interface HomeBlockDto {
+  professions?: { id: number }[];
   id: number;
   type: string;
   title: string;

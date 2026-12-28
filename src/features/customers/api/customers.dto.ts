@@ -22,6 +22,11 @@ export interface ConsentDto {
 
 /** Schemas `Customer` (list) and `CustomerDetail` (adds `addresses`). */
 export interface CustomerDto {
+  profession?: { id: number; code: string; name: string } | null;
+  profession_source?: string | null;
+  profession_set_at?: string | null;
+  profession_skips?: number;
+  marketing_consent?: boolean;
   id: number;
   full_name?: string | null;
   /** masked: "+998 90 *** ** 67"; the whole number comes from POST reveal-phone/ */

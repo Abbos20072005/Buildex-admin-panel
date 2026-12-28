@@ -36,6 +36,8 @@ export interface SourceRef {
 
 /** A block of the home page draft. */
 export interface HomeBlock {
+  /** shown to these professions only; empty — to everyone */
+  professionIds: number[];
   id: number;
   type: BlockType;
   /** title in the admin UI language */
@@ -63,6 +65,8 @@ export interface HomeBlock {
 
 /** What the block editor sends (POST creates with `type`, PATCH ignores it). */
 export interface HomeBlockInput {
+  /** shown to these professions only; empty — to everyone */
+  professionIds: number[];
   type: BlockType;
   titleRu: string;
   titleUz: string;

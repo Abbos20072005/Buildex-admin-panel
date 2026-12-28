@@ -107,6 +107,9 @@ const ComingSoonPage = lazy(() =>
 );
 
 /** Routes that already have a real page; every other sidebar item shows "coming soon". */
+const ProfessionsPage = lazy(() =>
+  import("@/pages/ProfessionsPage").then((m) => ({ default: m.ProfessionsPage })),
+);
 const OrderPage = lazy(() => import("@/pages/OrderPage").then((m) => ({ default: m.OrderPage })));
 
 const PAGES: Record<string, ReactNode> = {
@@ -141,6 +144,7 @@ const PAGES: Record<string, ReactNode> = {
   "/attributes/models": <ModelsPage />,
   "/attributes/partner-brands": <PartnerBrandsPage />,
   "/attributes/characteristics": <AttributesPage />,
+  "/attributes/professions": <ProfessionsPage />,
 };
 
 function PageLoader() {

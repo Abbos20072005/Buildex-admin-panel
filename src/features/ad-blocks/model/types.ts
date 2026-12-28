@@ -18,6 +18,8 @@ export interface AdBlockProduct {
 
 /** Reklama bloki: a product section of the home page with its own campaign page. */
 export interface AdBlock {
+  /** shown to these professions only; empty — to everyone */
+  professionIds: number[];
   id: number;
   /** block name in the admin UI language */
   name: string;
@@ -36,6 +38,8 @@ export interface AdBlock {
 
 /** What the editor sends (POST / PATCH /admin/adds-brands/). */
 export interface AdBlockInput {
+  /** shown to these professions only; empty — to everyone */
+  professionIds: number[];
   name: Localized;
   title: Localized;
   description: Localized;

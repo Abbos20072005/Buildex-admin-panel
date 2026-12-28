@@ -40,6 +40,8 @@ export const IMAGE_SLOT: Record<"desktop" | "mobile", Record<BannerLang, ImageSl
 };
 
 export interface Banner {
+  /** shown to these professions only; empty — to everyone */
+  professionIds: number[];
   id: number;
   /** BNR-0412 */
   code: string;
@@ -71,6 +73,8 @@ export interface Banner {
 
 /** What the editor sends. */
 export interface BannerInput {
+  /** shown to these professions only; empty — to everyone */
+  professionIds: number[];
   name: string;
   placement: BannerPlacement;
   showOnSite: boolean;

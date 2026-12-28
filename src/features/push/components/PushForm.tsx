@@ -37,7 +37,7 @@ import type {
   PushSegment,
   PushTargetModel,
 } from "../model/types";
-import { AudienceField } from "./AudienceField";
+import { AudienceField, ProfessionAudienceSelect } from "./AudienceField";
 import { PushPreview } from "./PushPreview";
 
 type Lang = "uz" | "ru";
@@ -59,6 +59,7 @@ interface FormValues {
   page: string;
   deeplink: string;
   segment: PushSegment;
+  professionId: number | null;
   platform: PushPlatform;
   quietHours: boolean;
   date: Dayjs | null;
@@ -81,6 +82,7 @@ const initialValues = (push: Push | null): FormValues => {
     page: push?.page ?? "",
     deeplink: push?.linkType ? "" : (push?.deeplink ?? ""),
     segment: push?.segment ?? "all",
+    professionId: push?.professionId ?? null,
     platform: push?.platform ?? "all",
     quietHours: push?.quietHours ?? false,
     date: saved,
@@ -128,6 +130,7 @@ export function PushForm({ push }: { push: Push | null }) {
   const isDraft = !push || push.status === "draft";
   const linkType = values?.linkType ?? push?.linkType ?? "";
   const platform = values?.platform ?? push?.platform ?? "all";
+  const segment = values?.segment ?? push?.segment ?? "all";
   /** the push has gone out: the audience can't change any more */
   const audienceLocked = !!push?.pushSentAt;
 
@@ -205,6 +208,7 @@ export function PushForm({ push }: { push: Push | null }) {
       page: v.page ?? "",
       deeplink: v.deeplink ?? "",
       segment: audienceLocked ? null : v.segment,
+      professionId: audienceLocked || v.segment !== "profession" ? null : v.professionId,
       platform: audienceLocked ? null : v.platform,
       quietHours: v.quietHours,
       publishAt: combine(v.date, v.time)?.format(API_FORMAT) ?? null,
@@ -452,6 +456,16 @@ export function PushForm({ push }: { push: Push | null }) {
             <Form.Item name="segment" noStyle>
               <AudienceField platform={platform} disabled={audienceLocked} />
             </Form.Item>
+            {segment === "profession" && (
+              <Form.Item
+                name="professionId"
+                label={t("push.segments.profession")}
+                className="mt-4 mb-0 max-w-xs"
+                rules={[{ required: !audienceLocked }]}
+              >
+                <ProfessionAudienceSelect platform={platform} disabled={audienceLocked} />
+              </Form.Item>
+            )}
             <Form.Item
               name="platform"
               label={t("push.fields.platform")}

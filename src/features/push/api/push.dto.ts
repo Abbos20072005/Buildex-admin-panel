@@ -8,6 +8,7 @@ import type {
 
 /** `title` / `description` are in the request language; `_uz` / `_ru` / `_en` are the stored values. */
 export interface PushDto {
+  profession?: { id: number } | null;
   id: number;
   title: string;
   title_uz?: string | null;
@@ -41,6 +42,7 @@ export interface PushStatsDto {
 }
 
 export interface AudienceDto {
+  profession?: { id: number } | null;
   segment: PushSegment;
   customers: number;
   devices: number;

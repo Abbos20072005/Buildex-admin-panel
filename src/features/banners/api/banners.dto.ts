@@ -3,6 +3,7 @@
 import type { BannerPlacement, BannerStatus, LinkType, TargetModel } from "../model/types";
 
 export interface BannerDto {
+  professions?: { id: number }[];
   id: number;
   code: string;
   title: string;

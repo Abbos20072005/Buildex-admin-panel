@@ -13,7 +13,14 @@ export const STATUS_COLOR: Record<PushStatus, string> = {
 
 export const TITLE_MAX = 150;
 
-export const SEGMENTS: PushSegment[] = ["all", "pro", "tashkent", "buyers_30d", "abandoned_cart"];
+export const SEGMENTS: PushSegment[] = [
+  "all",
+  "pro",
+  "tashkent",
+  "buyers_30d",
+  "abandoned_cart",
+  "profession",
+];
 
 export const PLATFORMS: PushPlatform[] = ["all", "ios", "android"];
 

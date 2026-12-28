@@ -19,6 +19,10 @@ export interface BannersListParams {
   pageSize?: number;
 }
 
+/** A list goes as JSON: multipart can't say "nobody chosen". */
+const setProfessions = async (id: number, professions: number[]) =>
+  mapBanner(await api.patch<BannerDto>(`/banners/${id}/`, { professions }));
+
 export const bannersApi = {
   /** GET /admin/banners/ — ordered by `position` */
   async list({ tab, page, pageSize = LIST_SIZE }: BannersListParams): Promise<Page<Banner>> {
@@ -43,14 +47,18 @@ export const bannersApi = {
 
   /** POST /admin/banners/ (multipart — the desktop image is required) */
   async create(input: BannerInput, files: BannerFiles): Promise<Banner> {
-    return mapBanner(await api.upload<BannerDto>("/banners/", toFormData(input, files)));
+    const banner = mapBanner(await api.upload<BannerDto>("/banners/", toFormData(input, files)));
+    return input.professionIds.length ? setProfessions(banner.id, input.professionIds) : banner;
   },
 
   /** PATCH /admin/banners/{id}/ (multipart) */
   async update(banner: Banner, input: BannerInput, files: BannerFiles): Promise<Banner> {
-    return mapBanner(
+    const saved = mapBanner(
       await api.patch<BannerDto>(`/banners/${banner.id}/`, toFormData(input, files, banner)),
     );
+    return String(input.professionIds) === String(banner.professionIds)
+      ? saved
+      : setProfessions(banner.id, input.professionIds);
   },
 
   /** PATCH { is_visible } — to the archive and back */

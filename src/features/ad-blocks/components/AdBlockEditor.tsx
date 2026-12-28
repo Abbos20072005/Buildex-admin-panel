@@ -1,3 +1,4 @@
+import { ProfessionSelect } from "@/features/professions";
 import { Alert, App, Form, Switch } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,7 +22,10 @@ interface Props {
   onClose: () => void;
 }
 
-type FormValues = Pick<AdBlockInput, "name" | "title" | "description" | "isVisible"> & {
+type FormValues = Pick<
+  AdBlockInput,
+  "name" | "title" | "description" | "isVisible" | "professionIds"
+> & {
   brandId: number | null;
   products: AdBlockProduct[];
 };
@@ -104,6 +108,7 @@ export function AdBlockEditor({ id, onClose }: Props) {
             brandId: item?.brand?.id ?? null,
             products: item?.products ?? [],
             isVisible: item?.isVisible ?? true,
+            professionIds: item?.professionIds ?? [],
           }}
         >
           <LangTabs value={lang} onChange={setLang} />
@@ -150,6 +155,10 @@ export function AdBlockEditor({ id, onClose }: Props) {
             ]}
           >
             <ProductPicker />
+          </Form.Item>
+
+          <Form.Item name="professionIds" label={t("professions.forWhom")}>
+            <ProfessionSelect />
           </Form.Item>
 
           <Form.Item

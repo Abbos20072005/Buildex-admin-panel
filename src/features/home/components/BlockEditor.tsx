@@ -1,3 +1,4 @@
+import { ProfessionSelect } from "@/features/professions";
 import { CloseIcon, PlusIcon } from "@/shared/icons";
 import { App, Button, Form, Input, InputNumber, Select, Switch } from "antd";
 import { useEffect } from "react";
@@ -19,6 +20,7 @@ interface Props {
 }
 
 interface FormValues {
+  professionIds: number[];
   titleRu: string;
   titleUz: string;
   titleEn: string;
@@ -114,6 +116,7 @@ export function BlockEditor({ block, type, onClose, onDraft }: Props) {
       showOnSite: values.showOnSite,
       showInApp: values.showInApp,
       isVisible: values.isVisible,
+      professionIds: values.professionIds,
       bannerPlacement: values.bannerPlacement,
       bannerId: values.bannerId,
       badgeId: values.badgeId,
@@ -152,6 +155,7 @@ export function BlockEditor({ block, type, onClose, onDraft }: Props) {
           showOnSite: block?.showOnSite ?? true,
           showInApp: block?.showInApp ?? true,
           isVisible: block?.isVisible ?? true,
+          professionIds: block?.professionIds ?? [],
           bannerPlacement: block?.bannerPlacement || "home_bottom",
           bannerId: block?.banner?.id ?? null,
           badgeId: block?.badge?.id ?? null,
@@ -286,6 +290,9 @@ export function BlockEditor({ block, type, onClose, onDraft }: Props) {
           </Form.List>
         )}
 
+        <Form.Item name="professionIds" label={t("professions.forWhom")}>
+          <ProfessionSelect />
+        </Form.Item>
         <div className="space-y-4 border-t border-slate-100 pt-4">
           <label className="flex items-center justify-between gap-4">
             <span className="text-sm font-semibold">{t("home.channels.site")}</span>

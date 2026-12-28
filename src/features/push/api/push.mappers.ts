@@ -26,6 +26,7 @@ export const mapPush = (dto: PushDto): Push => ({
   page: text(dto.page),
   deeplink: text(dto.deeplink),
   segment: dto.segment ?? "all",
+  professionId: dto.profession?.id ?? null,
   platform: dto.platform ?? "all",
   publishAt: dto.publish_at,
   quietHours: dto.quiet_hours ?? false,
@@ -48,6 +49,7 @@ export const mapStats = (dto: PushStatsDto): PushStats => ({
 
 export const mapAudience = (dto: AudienceDto): AudienceSegment => ({
   segment: dto.segment,
+  professionId: dto.profession?.id ?? null,
   customers: dto.customers,
   devices: dto.devices,
   devicesIos: dto.devices_ios,
@@ -73,6 +75,7 @@ function fields(input: PushInput) {
     // locked after the push has gone out: not sent at all
     ...(input.segment ? { segment: input.segment } : {}),
     ...(input.platform ? { platform: input.platform } : {}),
+    ...(input.professionId ? { profession: { id: input.professionId } } : {}),
     quiet_hours: input.quietHours,
     is_active: input.isActive,
     // left out — the backend publishes "now" (or keeps the saved time)
@@ -96,6 +99,8 @@ export function toBody(input: PushInput, image: PushImage): object | FormData {
         form.append("target.model", target.model);
         form.append("target.id", String(target.id));
       }
+    } else if (key === "profession") {
+      if (value) form.append("profession.id", String((value as { id: number }).id));
     } else form.append(key, value === null ? "" : String(value));
   }
   if (image.file) form.append("image", image.file);

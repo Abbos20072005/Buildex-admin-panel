@@ -1,3 +1,4 @@
+import { useProfessionsQuery } from "@/features/professions";
 import { Button, Tag } from "antd";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
@@ -22,6 +23,7 @@ const pair = (from: string | number | undefined, to: string | number | undefined
 /** "1 filtr · 2 natija" and a removable chip for every filter in force. */
 export function ActiveFilters({ filters, tab, total, onClearTab, onClear, onClearAll }: Props) {
   const { t } = useTranslation();
+  const professions = useProfessionsQuery();
   const state = stateOfFilters(filters);
 
   const chips: { key: ChipKey; label: string }[] = [];
@@ -68,6 +70,14 @@ export function ActiveFilters({ filters, tab, total, onClearTab, onClear, onClea
     add("hasOrders", t(`customers.ordersFilter.${filters.hasOrders ? "with" : "without"}`));
   }
   if (filters.role) add("role", t(`role.${filters.role}`));
+  if (filters.profession?.length) {
+    const names = filters.profession.map((code) =>
+      code === "none"
+        ? t("professions.notChosen")
+        : (professions.data?.find((item) => item.code === code)?.name ?? code),
+    );
+    add("profession", `${t("professions.one")}: ${names.join(", ")}`);
+  }
 
   const count = chips.length + (tab === "all" ? 0 : 1);
   if (count === 0) return null;

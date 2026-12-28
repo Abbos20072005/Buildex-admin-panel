@@ -51,6 +51,7 @@ export function mapBanner(dto: BannerDto): Banner {
     position: dto.position,
     isVisible: dto.is_visible,
     status: dto.status,
+    professionIds: (dto.professions ?? []).map((item) => item.id),
   };
 }
 

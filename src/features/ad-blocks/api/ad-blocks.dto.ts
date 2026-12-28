@@ -14,6 +14,7 @@ export interface AdBlockProductDto {
 
 /** `name`, `title`, `description` come with `_uz` / `_ru` / `_en` variants. */
 export interface AdBlockDto {
+  professions?: { id: number }[];
   id: number;
   name: string;
   title: string;

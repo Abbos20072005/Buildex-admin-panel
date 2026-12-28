@@ -1,3 +1,4 @@
+import { ProfessionSelect } from "@/features/professions";
 import { ChevronLeftIcon } from "@/shared/icons";
 import {
   App,
@@ -50,6 +51,7 @@ import { TargetField } from "./TargetField";
 
 /** Editable state of the form; the dates are dayjs, the target is "model:id". */
 interface FormValues {
+  professionIds: number[];
   name: string;
   placement: BannerPlacement;
   showOnSite: boolean;
@@ -70,6 +72,7 @@ const MAX_SIZE_MB = 5;
 const initialValues = (banner: Banner | null): FormValues => ({
   name: banner?.nameRu || banner?.name || "",
   placement: banner?.placement ?? "home_top",
+  professionIds: banner?.professionIds ?? [],
   showOnSite: banner?.showOnSite ?? true,
   showOnIos: banner?.showOnIos ?? true,
   showOnAndroid: banner?.showOnAndroid ?? true,
@@ -172,6 +175,7 @@ export function BannerForm({ banner }: { banner: Banner | null }) {
     const input: BannerInput = {
       name: v.name,
       placement: v.placement,
+      professionIds: v.professionIds,
       showOnSite: v.showOnSite,
       showOnIos: v.showOnIos,
       showOnAndroid: v.showOnAndroid,
@@ -320,6 +324,9 @@ export function BannerForm({ banner }: { banner: Banner | null }) {
                 rules={[{ required: true, whitespace: true, message: t("banners.required") }]}
               >
                 <Input maxLength={255} />
+              </Form.Item>
+              <Form.Item name="professionIds" label={t("professions.forWhom")}>
+                <ProfessionSelect />
               </Form.Item>
               <Form.Item
                 name="placement"

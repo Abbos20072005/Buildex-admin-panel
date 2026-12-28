@@ -1,5 +1,6 @@
-import { Skeleton } from "antd";
+import { Select, Skeleton } from "antd";
 import { useTranslation } from "react-i18next";
+import { useProfessionsQuery } from "@/features/professions";
 import { clsx } from "@/shared/lib/clsx";
 import { formatNumber } from "@/shared/lib/format";
 import { useAudienceQuery } from "../hooks/queries";
@@ -22,7 +23,7 @@ export function AudienceField({ value, onChange, platform, disabled }: Props) {
   if (audience.isPending) return <Skeleton active paragraph={{ rows: 3 }} />;
 
   const devicesOf = (segment: PushSegment) => {
-    const row = audience.data?.find((item) => item.segment === segment);
+    const row = audience.data?.find((item) => item.segment === segment && !item.professionId);
     if (!row) return null;
     const devices =
       platform === "ios"
@@ -67,5 +68,47 @@ export function AudienceField({ value, onChange, platform, disabled }: Props) {
         );
       })}
     </div>
+  );
+}
+
+/** The professions as the audience, each with its number of customers and devices. */
+export function ProfessionAudienceSelect({
+  value,
+  onChange,
+  platform,
+  disabled,
+}: {
+  value?: number | null;
+  onChange?: (value: number) => void;
+  platform: PushPlatform;
+  disabled?: boolean;
+}) {
+  const audience = useAudienceQuery();
+  const professions = useProfessionsQuery();
+
+  return (
+    <Select
+      disabled={disabled}
+      loading={professions.isPending}
+      value={value ?? undefined}
+      onChange={onChange}
+      options={professions.data
+        ?.filter((item) => item.is_active || item.id === value)
+        .map((item) => {
+          const row = audience.data?.find((a) => a.professionId === item.id);
+          const devices =
+            platform === "ios"
+              ? row?.devicesIos
+              : platform === "android"
+                ? row?.devicesAndroid
+                : row?.devices;
+          return {
+            value: item.id,
+            label: row
+              ? `${item.name}: ${formatNumber(row.customers)} / ${formatNumber(devices ?? 0)}`
+              : item.name,
+          };
+        })}
+    />
   );
 }

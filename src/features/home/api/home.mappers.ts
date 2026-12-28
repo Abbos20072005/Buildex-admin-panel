@@ -28,6 +28,7 @@ export const mapBlock = (dto: HomeBlockDto): HomeBlock => ({
   titleEn: dto.title_en ?? "",
   position: dto.position,
   isVisible: dto.is_visible,
+  professionIds: (dto.professions ?? []).map((item) => item.id),
   showOnSite: dto.show_on_site,
   showInApp: dto.show_in_app,
   bannerPlacement: dto.banner_placement ?? "",
@@ -99,5 +100,6 @@ export const blockToDto = (input: HomeBlockInput, creating: boolean) => ({
   show_on_site: input.showOnSite,
   show_in_app: input.showInApp,
   is_visible: input.isVisible,
+  professions: input.professionIds,
   ...sourceToDto(input),
 });
