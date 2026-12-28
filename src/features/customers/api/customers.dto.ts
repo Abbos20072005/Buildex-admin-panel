@@ -25,6 +25,8 @@ export interface CustomerDto {
   profession?: { id: number; code: string; name: string } | null;
   profession_source?: string | null;
   profession_set_at?: string | null;
+  profession_platform?: string | null;
+  marketing_consent_at?: string | null;
   profession_skips?: number;
   marketing_consent?: boolean;
   id: number;

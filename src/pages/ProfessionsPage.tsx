@@ -22,11 +22,21 @@ export function ProfessionsPage() {
   const { data = [], isPending, error } = useProfessionsQuery();
   const reorder = useReorderProfessions();
   const [selected, setSelected] = useState<Profession | "new" | null>(null);
+  const [dragging, setDragging] = useState<number | null>(null);
   const fail = (e: unknown) => message.error(getErrorMessage(e));
 
   const move = (index: number, step: -1 | 1) => {
     const ids = data.map((item) => item.id);
     [ids[index], ids[index + step]] = [ids[index + step], ids[index]];
+    reorder.mutate(ids, { onError: fail });
+  };
+
+  const drop = (targetId: number) => {
+    if (dragging === null || dragging === targetId) return;
+    const ids = data.map((item) => item.id);
+    const to = ids.indexOf(targetId);
+    ids.splice(ids.indexOf(dragging), 1);
+    ids.splice(to, 0, dragging);
     reorder.mutate(ids, { onError: fail });
   };
 
@@ -46,7 +56,16 @@ export function ProfessionsPage() {
           dataSource={data}
           pagination={false}
           scroll={{ x: 640 }}
-          onRow={(item) => ({ className: "cursor-pointer", onClick: () => setSelected(item) })}
+          onRow={(item) => ({
+            className: "cursor-pointer",
+            onClick: () => setSelected(item),
+            // rows are dragged with the mouse, the arrows serve the keyboard and touch
+            draggable: !reorder.isPending,
+            onDragStart: () => setDragging(item.id),
+            onDragOver: (event) => event.preventDefault(),
+            onDrop: () => drop(item.id),
+            onDragEnd: () => setDragging(null),
+          })}
           columns={[
             {
               width: 90,

@@ -48,6 +48,8 @@ export interface Customer {
   profession: { id: number; code: string; name: string } | null;
   professionSource: string | null;
   professionSetAt: string | null;
+  professionPlatform: string | null;
+  marketingConsentAt: string | null;
   professionSkips: number;
   marketingConsent: boolean;
   id: number;

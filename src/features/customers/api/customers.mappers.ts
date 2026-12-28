@@ -37,6 +37,8 @@ export const mapCustomer = (dto: CustomerDto): Customer => ({
   profession: dto.profession ?? null,
   professionSource: dto.profession_source ?? null,
   professionSetAt: dto.profession_set_at ?? null,
+  professionPlatform: dto.profession_platform ?? null,
+  marketingConsentAt: dto.marketing_consent_at ?? null,
   professionSkips: dto.profession_skips ?? 0,
   marketingConsent: dto.marketing_consent ?? false,
   verified: dto.verified ?? false,

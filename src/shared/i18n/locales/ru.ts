@@ -344,6 +344,7 @@ export const ru: Translation = {
       after_order: "После заказа",
       profile: "В профиле",
       admin: "Сотрудник",
+      system: "Система",
     },
   },
   partnerBrands: {

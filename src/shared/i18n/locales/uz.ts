@@ -341,6 +341,7 @@ export const uz = {
       after_order: "Buyurtmadan keyin",
       profile: "Profilda",
       admin: "Xodim",
+      system: "Tizim",
     },
   },
   partnerBrands: {
