@@ -43,7 +43,8 @@ jobs:
 
   image:
     needs: secrets-scan
-    if: ${{ !inputs.tag }}
+    # develop without a staging API address has nothing to build for yet
+    if: ${{ !inputs.tag && (github.ref != 'refs/heads/develop' || vars.STAGING_API_URL != '') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
