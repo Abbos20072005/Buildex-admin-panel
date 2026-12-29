@@ -1,4 +1,6 @@
-# admin.buildex.uz (Abbos20072005/Buildex-admin-panel) — qo'lda "Run workflow" (main) -> enapp serverga yoyish.
+# admin.buildex.uz (Abbos20072005/Buildex-admin-panel) -> enapp serverga yoyish.
+#   main ga push -> CI (ci.yml) yashil tugasa, o'sha commit o'zi yoyiladi; CI yiqilsa yoyilmaydi
+#   qo'lda       -> "Run workflow" (main), `force` — yangi commit bo'lmasa ham qayta yoyish
 # Repoda: .github/workflows/deploy.yml
 #
 # GitHub'ning o'z runner'i (ubuntu-latest) SSH orqali serverga ulanadi. CI kaliti serverda
@@ -12,6 +14,10 @@
 name: Deploy
 
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       force:
@@ -19,13 +25,19 @@ on:
         type: boolean
         default: false
 
-concurrency:
-  group: deploy-buildex-admin
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    # event == 'push': repo ochiq, begona fork'ning "main" nomli branch'idan kelgan PR deploy qilmasin
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    # job darajasida: o'tkazib yuborilgan ish navbatdagi deploy'ni bekor qilmasin
+    concurrency:
+      group: deploy-buildex-admin
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,7 +47,7 @@ jobs:
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-          ARG: ${{ inputs.force && 'force' || github.sha }}
+          ARG: ${{ inputs.force && 'force' || github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
           for v in DEPLOY_HOST DEPLOY_PORT DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
